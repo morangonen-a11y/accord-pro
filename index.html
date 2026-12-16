@@ -329,16 +329,26 @@
     .status-box {
       display: none;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       padding: 14px 16px;
       border-radius: 13px;
       margin-top: 12px;
       font-size: 0.9rem;
       font-weight: 500;
+      flex-wrap: wrap;
     }
     .status-box.show { display: flex; }
     .status-box.loading { background: var(--primary-soft); color: var(--primary); }
-    .status-box.error { background: var(--danger-soft); color: var(--danger); justify-content: space-between; flex-wrap: wrap; }
+    .status-box.error { background: var(--danger-soft); color: var(--danger); }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
 
     .spinner {
       width: 20px;
@@ -626,14 +636,14 @@
 
   <main class="container">
 
-    <!-- TAB 1: VERIFIED SEARCH + AI CHORDS -->
+    <!-- TAB 1: VERIFIED SEARCH + FAST GEMINI 4 HYDROGEN -->
     <section id="view-ai" class="view active">
       <div class="card">
         <div class="card-title">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          מנוע שירים מאומת — מילים אמיתיות + אקורדים מחיפוש חי
+          מנוע שירים מהיר ומאומת — LRCLIB + Gemini 4 Hydrogen
         </div>
-        <div class="muted">שולף קודם מילים ואמן אמיתיים ממאגר LRCLIB, ולאחר מכן מצמיד אקורדים מדויקים בעזרת Gemini 3.8 Flash וחיפוש חי בגוגל.</div>
+        <div class="muted">שולף קודם מילים ואמן אמיתיים ממאגר LRCLIB, ואז מצמיד אקורדים במהירות גבוהה באמצעות Gemini 4 Hydrogen וחיפוש חי בגוגל.</div>
 
         <div class="ai-search-row">
           <button class="mic-btn" id="btnMic" title="בקש שיר בקול">
@@ -658,7 +668,7 @@
         </div>
 
         <div class="chips" id="aiSuggestions">
-          <button class="chip">צרות טובות השלושרים</button>
+          <button class="chip">צרות טובות</button>
           <button class="chip">עידן רייכל עכשיו קרוב</button>
           <button class="chip">שלמה ארצי ירח</button>
           <button class="chip">אריק איינשטיין עוף גוזל</button>
@@ -848,7 +858,7 @@
         </button>
       </div>
       <p class="muted" style="margin-top:0;">
-        המפתח משמש לחיבור ל-Gemini 3.8 Flash עם חיפוש חי בגוגל לצורך הצמדת אקורדים מדויקים למילים המאומתות. נשמר בדפדפן שלך בלבד.
+        המפתח משמש לחיבור ל-Gemini 4 Hydrogen / 3.5 Flash-Lite עם חיפוש חי בגוגל להצמדת אקורדים מדויקים. נשמר בדפדפן שלך בלבד.
       </p>
       <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">מפתח Gemini API</label>
       <input type="password" id="apiKeyInput" class="input" dir="ltr" placeholder="AIzaSy... / AQ..." />
@@ -941,6 +951,11 @@ let useFlats = false;
 let fontSize = 18;
 let filterFavOnly = false;
 let editingId = null;
+
+/* Active search cancellation + live elapsed timer */
+let activeRunController = null;
+let elapsedInterval = null;
+let searchStartedAt = 0;
 
 function loadSongs() {
   try {
@@ -1183,16 +1198,18 @@ function playGuitarChord(chordName) {
 document.getElementById('btnPlayChordSound').addEventListener('click', () => playGuitarChord(activeModalChord));
 
 /* =========================================================
-   STAGE 1: LRCLIB REAL LYRICS SEARCH (ZERO HALLUCINATION)
-   STAGE 2: GEMINI 3.8 FLASH + GOOGLE SEARCH GROUNDING
+   FAST VERIFIED ENGINE: LRCLIB + GEMINI 4 HYDROGEN (LOW THINKING)
    ========================================================= */
 let aiDifficulty = 'original';
 let voiceLang = 'he-IL';
 
-const GEMINI_MODELS = [
-  'gemini-3.8-flash',
-  'gemini-3.6-flash',
-  'gemini-3.5-flash-lite'
+// Ordered for speed + accuracy + free-tier availability (with hard timeouts)
+const MODEL_PLAN = [
+  { model: 'gemini-4-hydrogen',     search: true,  thinking: 'low',     timeoutMs: 20000 },
+  { model: 'gemini-3.5-flash-lite', search: true,  thinking: 'minimal', timeoutMs: 16000 },
+  { model: 'gemini-3.8-flash',      search: true,  thinking: 'low',     timeoutMs: 18000 },
+  { model: 'gemini-4-hydrogen',     search: false, thinking: 'low',     timeoutMs: 15000 },
+  { model: 'gemini-3.5-flash-lite', search: false, thinking: 'minimal', timeoutMs: 12000 }
 ];
 
 document.querySelectorAll('#aiDifficulty button').forEach(btn => {
@@ -1218,38 +1235,94 @@ document.querySelectorAll('#aiSuggestions .chip').forEach(chip => {
   });
 });
 
+function stopElapsedTimer() {
+  if (elapsedInterval) {
+    clearInterval(elapsedInterval);
+    elapsedInterval = null;
+  }
+}
+
+function setLoadingStatus(message) {
+  const box = document.getElementById('aiStatus');
+  box.className = 'status-box show loading';
+  if (!searchStartedAt) searchStartedAt = Date.now();
+  const renderMsg = () => {
+    const sec = Math.floor((Date.now() - searchStartedAt) / 1000);
+    box.innerHTML = `
+      <div class="status-left">
+        <div class="spinner"></div>
+        <span>${message} (${sec} שנ')</span>
+      </div>
+      <button class="btn btn-sm btn-danger" id="btnCancelSearch">ביטול</button>
+    `;
+    const cancelBtn = document.getElementById('btnCancelSearch');
+    if (cancelBtn) {
+      cancelBtn.onclick = () => {
+        if (activeRunController) activeRunController.abort();
+        stopElapsedTimer();
+        searchStartedAt = 0;
+        setAiStatus(null);
+        toast('החיפוש בוטל');
+      };
+    }
+  };
+  renderMsg();
+  stopElapsedTimer();
+  elapsedInterval = setInterval(renderMsg, 1000);
+}
+
 function setAiStatus(type, html) {
+  stopElapsedTimer();
+  searchStartedAt = 0;
   const box = document.getElementById('aiStatus');
   if (!type) { box.className = 'status-box'; box.innerHTML = ''; return; }
   box.className = `status-box show ${type}`;
   box.innerHTML = html;
 }
 
-async function searchLrclib(query) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6500);
+async function fetchLrclibSingle(q, signal) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4500);
+  const onParentAbort = () => ctrl.abort();
+  if (signal) signal.addEventListener('abort', onParentAbort, { once: true });
   try {
-    const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`, {
-      signal: controller.signal
-    });
-    clearTimeout(timer);
+    const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
     if (!res.ok) return [];
     const data = await res.json();
-    if (!Array.isArray(data)) return [];
-    const seen = new Set();
-    return data
-      .filter(item => item && item.plainLyrics && item.plainLyrics.trim().length > 30)
-      .filter(item => {
-        const key = `${item.trackName}|${item.artistName}`.toLowerCase();
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      })
-      .slice(0, 6);
-  } catch (e) {
-    clearTimeout(timer);
+    return Array.isArray(data) ? data : [];
+  } catch {
     return [];
+  } finally {
+    clearTimeout(timer);
+    if (signal) signal.removeEventListener('abort', onParentAbort);
   }
+}
+
+async function searchLrclibSmart(query, signal) {
+  const cleaned = query.replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+  let raw = await fetchLrclibSingle(cleaned, signal);
+
+  // If 3+ words returned nothing, also try first 2 words and last 2 words in parallel
+  const words = cleaned.split(' ').filter(Boolean);
+  if (!raw.length && words.length >= 3 && !signal?.aborted) {
+    const subQueries = [
+      words.slice(0, 2).join(' '),
+      words.slice(-2).join(' ')
+    ];
+    const [r1, r2] = await Promise.all(subQueries.map(q => fetchLrclibSingle(q, signal)));
+    raw = [...r1, ...r2];
+  }
+
+  const seen = new Set();
+  return raw
+    .filter(item => item && item.plainLyrics && item.plainLyrics.trim().length > 30)
+    .filter(item => {
+      const key = `${item.trackName}|${item.artistName}`.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 6);
 }
 
 function renderLrclibMatches(matches, activeIdx = 0) {
@@ -1280,100 +1353,129 @@ function extractJson(text) {
   const candidate = fenced ? fenced[1].trim() : text.trim();
   const start = candidate.indexOf('{');
   const end = candidate.lastIndexOf('}');
-  if (start === -1 || end === -1) throw new Error('המודל לא החזיר מבנה JSON תקין');
+  if (start === -1 || end === -1) throw new Error('המודל לא החזיר JSON תקין');
   return JSON.parse(candidate.slice(start, end + 1));
 }
 
-async function callGeminiWithSearch(prompt) {
+async function fetchWithTimeout(url, options, timeoutMs, parentSignal) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort('timeout'), timeoutMs);
+  const onParentAbort = () => ctrl.abort('cancelled');
+  if (parentSignal) parentSignal.addEventListener('abort', onParentAbort, { once: true });
+
+  try {
+    return await fetch(url, { ...options, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+    if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+  }
+}
+
+async function callGeminiFast(prompt, parentSignal) {
   const apiKey = getApiKey();
   if (!apiKey) {
     setAiStatus('error', `<span>חסר מפתח API של Gemini להצמדת האקורדים.</span><button class="btn btn-sm btn-primary" onclick="openSettings()">הגדר עכשיו</button>`);
     return null;
   }
 
-  let lastError = '';
+  const errors = [];
 
-  // Pass 1: Try models WITH live Google Search Grounding
-  for (const model of GEMINI_MODELS) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  for (const step of MODEL_PLAN) {
+    if (parentSignal?.aborted) throw new Error('החיפוש בוטל');
+
+    const modeLabel = step.search ? 'עם חיפוש חי בגוגל' : 'מצב ישיר';
+    setLoadingStatus(`מריץ ${step.model} (${modeLabel})...`);
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${step.model}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const payload = {
       contents: [{ parts: [{ text: prompt }] }],
-      tools: [{ google_search: {} }]
+      generationConfig: {
+        thinkingConfig: { thinkingLevel: step.thinking }
+      }
     };
+    if (step.search) payload.tools = [{ google_search: {} }];
+
     try {
-      const res = await fetch(url, {
+      let res = await fetchWithTimeout(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      });
+      }, step.timeoutMs, parentSignal);
+
+      // If thinkingConfig rejected with 400, retry cleanly without thinkingConfig
+      if (res.status === 400) {
+        const plainPayload = { contents: payload.contents };
+        if (step.search) plainPayload.tools = payload.tools;
+        res = await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(plainPayload)
+        }, step.timeoutMs, parentSignal);
+      }
+
       if (!res.ok) {
-        lastError = `(${res.status}) ${(await res.text()).slice(0, 110)}`;
+        const errBody = await res.text();
+        let shortMsg = `${res.status}`;
+        try {
+          const parsedErr = JSON.parse(errBody);
+          shortMsg = `${res.status}: ${parsedErr?.error?.message?.slice(0, 90) || ''}`;
+        } catch {}
+        errors.push(`${step.model} (${shortMsg})`);
+        // If API key itself is invalid (401/403), stop immediately
+        if (res.status === 401 || res.status === 403) break;
         continue;
       }
+
       const data = await res.json();
       const cand = data?.candidates?.[0];
       const text = cand?.content?.parts?.map(p => p.text || '').join('\n') || '';
       const chunks = cand?.groundingMetadata?.groundingChunks || [];
-      const sources = chunks
-        .map(c => c.web)
-        .filter(w => w && w.uri)
-        .slice(0, 5);
-      if (text) return { text, model, grounded: sources.length > 0, sources };
-    } catch (e) {
-      lastError = e.message;
-    }
-  }
+      const sources = chunks.map(c => c.web).filter(w => w && w.uri).slice(0, 5);
 
-  // Pass 2: Fallback without Google Search tool (e.g. if key tier blocks grounding)
-  for (const model of GEMINI_MODELS) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const payload = { contents: [{ parts: [{ text: prompt }] }] };
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        lastError = `(${res.status}) ${(await res.text()).slice(0, 110)}`;
-        continue;
+      if (text) {
+        return { text, model: step.model, grounded: sources.length > 0, sources };
       }
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
-      if (text) return { text, model, grounded: false, sources: [] };
+      errors.push(`${step.model} (תשובה ריקה)`);
     } catch (e) {
-      lastError = e.message;
+      if (parentSignal?.aborted) throw new Error('החיפוש בוטל');
+      errors.push(`${step.model} (${e.name === 'AbortError' ? 'פג זמן ההמתנה' : e.message})`);
     }
   }
 
-  throw new Error(lastError || 'כל ניסיונות החיבור ל-Gemini נכשלו');
+  throw new Error(errors.slice(0, 3).join(' | ') || 'החיבור ל-Gemini נכשל');
 }
 
 async function runVerifiedSearch() {
   const query = document.getElementById('aiQuery').value.trim();
   if (!query) { toast('הקלד או אמור שם של שיר'); return; }
 
-  setAiStatus('loading', `<div class="spinner"></div><span>שלב 1/2: מחפש מילים ואמן אמיתיים במאגר LRCLIB עבור "${query}"...</span>`);
+  if (activeRunController) activeRunController.abort();
+  activeRunController = new AbortController();
+  searchStartedAt = Date.now();
 
-  lrclibMatches = await searchLrclib(query);
+  setLoadingStatus(`שלב 1/2: מחפש מילים אמיתיות במאגר LRCLIB עבור "${query}"...`);
+
+  lrclibMatches = await searchLrclibSmart(query, activeRunController.signal);
+  if (activeRunController.signal.aborted) return;
+
   selectedLrclib = lrclibMatches.length ? lrclibMatches[0] : null;
   renderLrclibMatches(lrclibMatches, 0);
 
-  await attachChordsToSong(query, selectedLrclib);
+  await attachChordsToSong(query, selectedLrclib, '', activeRunController.signal);
 }
 
-async function attachChordsToSong(query, lrcRecord, fixInstruction = '') {
+async function attachChordsToSong(query, lrcRecord, fixInstruction = '', existingSignal = null) {
+  let signal = existingSignal;
+  if (!signal) {
+    if (activeRunController) activeRunController.abort();
+    activeRunController = new AbortController();
+    signal = activeRunController.signal;
+    searchStartedAt = Date.now();
+  }
+
   const difficultyNote = aiDifficulty === 'easy'
     ? 'התאם לגרסה קלה לגיטרה (אקורדים פתוחים פשוטים בלי בארה, עם המלצת קאפו מתאימה).'
     : 'שמור על הסולם והאקורדים המקוריים האמיתיים של השיר כפי שהם מנוגנים בהקלטה/ב-TAB4U.';
-
-  if (fixInstruction) {
-    setAiStatus('loading', `<div class="spinner"></div><span>מבצע תיקון ממוקד עם Gemini 3.8 Flash...</span>`);
-  } else if (lrcRecord) {
-    setAiStatus('loading', `<div class="spinner"></div><span>שלב 2/2: נמצאו מילים אמיתיות ("${lrcRecord.trackName}" — ${lrcRecord.artistName}). מחפש בגוגל אקורדים מדויקים ומצמיד...</span>`);
-  } else {
-    setAiStatus('loading', `<div class="spinner"></div><span>לא נמצא ב-LRCLIB — מפעיל חיפוש חי בגוגל דרך Gemini 3.8 Flash עבור "${query}"...</span>`);
-  }
 
   let prompt = '';
   if (fixInstruction && aiDraftSong) {
@@ -1385,20 +1487,20 @@ ${JSON.stringify(aiDraftSong)}
 החזר אך ורק JSON תקין באותו מבנה (title, artist, key, capo, bpm, strumming, tip, body).`;
   } else if (lrcRecord) {
     prompt = `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית.
-יש לך כבר את השיר האמיתי והמילים המאומתות והמדויקות שלו:
+יש לך את השיר האמיתי והמילים המאומתות שלו:
 שם השיר: ${lrcRecord.trackName}
 אמן: ${lrcRecord.artistName}
 
-המילים המדויקות (חובה לשמור עליהן מילה במילה, אסור להמציא או לשנות שום מילה!):
+המילים המדויקות (שמור עליהן מילה במילה, אסור להמציא או לשנות שום מילה!):
 """
 ${lrcRecord.plainLyrics}
 """
 
-המשימה שלך:
-1. השתמש בחיפוש גוגל (Google Search) כדי למצוא את מהלך האקורדים האמיתי של השיר "${lrcRecord.trackName}" מאת "${lrcRecord.artistName}" (מאתרים כמו Tab4U, Negina, Ultimate Guitar, Chordify).
+משימה:
+1. מצא דרך חיפוש גוגל את האקורדים האמיתיים של "${lrcRecord.trackName}" מאת "${lrcRecord.artistName}" (מ-Tab4U, Negina, Ultimate Guitar).
 2. ${difficultyNote}
-3. הצמד את האקורדים האמיתיים בתוך סוגריים מרובעים [Am] בדיוק לפני ההברה הנכונה מעל המילים שקיבלת למעלה. הוסף כותרות חלקים כמו {c: בית} ו-{c: פזמון} במקומות המתאימים.
-4. החזר אך ורק JSON תקין (בלי שום טקסט לפני או אחרי) במבנה:
+3. הצמד אקורדים בתוך סוגריים מרובעים [Am] בדיוק לפני ההברה הנכונה מעל המילים שקיבלת. הוסף כותרות חלקים {c: בית}, {c: פזמון}.
+4. החזר אך ורק JSON תקין (ללא טקסט נוסף):
 {
   "title": "${lrcRecord.trackName}",
   "artist": "${lrcRecord.artistName}",
@@ -1406,16 +1508,16 @@ ${lrcRecord.plainLyrics}
   "capo": "0 או מספר סריג",
   "bpm": 90,
   "strumming": "תבנית פריטה קצרה (למשל D D U U D U)",
-  "tip": "טיפ נגינה קצר ומקצועי בעברית",
-  "body": "השיר המלא בפורמט ChordPro עם המילים המדויקות שקיבלת"
+  "tip": "טיפ נגינה קצר בעברית",
+  "body": "השיר המלא בפורמט ChordPro"
 }`;
   } else {
     prompt = `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית.
-חפש בגוגל (Google Search) את השיר האמיתי: "${query}".
-חשוב מאוד: אל תנחש ואל תמציא אמן או מילים! ודא דרך חיפוש גוגל מי האמן האמיתי ומהם האקורדים והמילים האמיתיים של השיר.
+חפש בגוגל את השיר האמיתי: "${query}".
+חובה: ודא דרך חיפוש גוגל מי האמן האמיתי ומהם האקורדים והמילים האמיתיים של השיר. אל תמציא אמן או מילים!
 ${difficultyNote}
 
-החזר אך ורק JSON תקין (ללא טקסט לפני או אחרי) במבנה:
+החזר אך ורק JSON תקין (ללא טקסט נוסף):
 {
   "title": "שם השיר האמיתי",
   "artist": "שם האמן האמיתי",
@@ -1429,8 +1531,8 @@ ${difficultyNote}
   }
 
   try {
-    const res = await callGeminiWithSearch(prompt);
-    if (!res) return;
+    const res = await callGeminiFast(prompt, signal);
+    if (!res || signal.aborted) return;
     const parsed = extractJson(res.text);
 
     aiDraftSong = {
@@ -1454,7 +1556,8 @@ ${difficultyNote}
     renderAiResult(aiDraftSong);
     setAiStatus(null);
   } catch (err) {
-    setAiStatus('error', `<span>שגיאה בהפקת האקורדים: ${err.message}</span><button class="btn btn-sm" onclick="runVerifiedSearch()">נסה שוב</button>`);
+    if (err.message === 'החיפוש בוטל') return;
+    setAiStatus('error', `<span>לא הצלחתי להפיק: ${err.message}</span><button class="btn btn-sm" onclick="runVerifiedSearch()">נסה שוב</button>`);
   }
 }
 
@@ -1473,9 +1576,9 @@ function renderAiResult(song) {
   }
 
   if (song.chordsGrounded) {
-    meta.innerHTML += `<span class="badge primary">אקורדים מחיפוש חי בגוגל</span>`;
+    meta.innerHTML += `<span class="badge primary">אקורדים מחיפוש חי בגוגל (${song.modelUsed})</span>`;
   } else {
-    meta.innerHTML += `<span class="badge warning">אקורדים ממודל ${song.modelUsed || 'Gemini'} (ללא חיפוש חי)</span>`;
+    meta.innerHTML += `<span class="badge warning">אקורדים מ-${song.modelUsed || 'Gemini'} (ללא חיפוש חי)</span>`;
   }
 
   if (song.key) meta.innerHTML += `<span class="badge">סולם: ${song.key}</span>`;
