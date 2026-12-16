@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="אקורד פרו" />
   <meta name="theme-color" content="#2563eb" />
-  <title>אקורד פרו — נגן אקורדים ומומחה AI</title>
+  <title>אקורד פרו — נגן אקורדים ומנוע מאומת</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -29,10 +29,9 @@
       --success-soft: #d1fae5;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --warning: #d97706;
+      --warning: #b45309;
       --warning-soft: #fef3c7;
       --radius: 16px;
-      --radius-sm: 10px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       --song-size: 18px;
     }
@@ -49,6 +48,8 @@
       --primary-soft: rgba(59, 130, 246, 0.18);
       --chord: #38bdf8;
       --chord-bg: rgba(56, 189, 248, 0.14);
+      --success-soft: rgba(5, 150, 105, 0.2);
+      --warning-soft: rgba(217, 119, 6, 0.2);
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
@@ -64,10 +65,7 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    button, input, textarea, select {
-      font-family: inherit;
-      color: inherit;
-    }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
 
     /* Header */
     .topbar {
@@ -104,11 +102,7 @@
       flex-shrink: 0;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
 
     .icon-btn {
       width: 38px;
@@ -123,17 +117,10 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-
     .icon-btn:hover { background: var(--surface-2); }
-    .icon-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
+    .icon-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
 
-    .api-dot {
-      position: relative;
-    }
+    .api-dot { position: relative; }
     .api-dot::after {
       content: '';
       position: absolute;
@@ -226,24 +213,11 @@
       text-decoration: none;
       white-space: nowrap;
     }
-
     .btn:hover { background: var(--surface-2); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-      border-color: var(--success);
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: transparent;
-    }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
     .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
 
     .input, .textarea, .select {
@@ -263,11 +237,7 @@
     }
 
     /* AI Search Box */
-    .ai-search-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .ai-search-row { display: flex; gap: 8px; margin-top: 12px; }
 
     .mic-btn {
       width: 48px;
@@ -282,7 +252,6 @@
       flex-shrink: 0;
       transition: all 0.15s;
     }
-
     .mic-btn.listening {
       background: var(--danger);
       color: #fff;
@@ -312,7 +281,6 @@
       border-radius: 11px;
       border: 1px solid var(--border);
     }
-
     .segmented button {
       border: none;
       background: transparent;
@@ -323,19 +291,13 @@
       color: var(--text-muted);
       cursor: pointer;
     }
-
     .segmented button.active {
       background: var(--surface);
       color: var(--primary);
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
     .chip {
       padding: 6px 11px;
@@ -350,6 +312,18 @@
       text-decoration: none;
     }
     .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Matches list from LRCLIB */
+    .matches-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .matches-box.show { display: block; }
 
     /* Loading & Alerts */
     .status-box {
@@ -378,12 +352,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Song Meta Badges */
-    .meta-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0;
-    }
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 
     .badge {
       display: inline-flex;
@@ -398,6 +367,7 @@
     }
     .badge.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
     .badge.success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+    .badge.warning { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
 
     /* Player Toolbar */
     .player-toolbar {
@@ -464,16 +434,8 @@
       font-size: var(--song-size);
       line-height: 1.5;
     }
-
-    .song-sheet.two-cols {
-      column-count: 2;
-      column-gap: 32px;
-      column-rule: 1px solid var(--border);
-    }
-
-    @media (max-width: 760px) {
-      .song-sheet.two-cols { column-count: 1; }
-    }
+    .song-sheet.two-cols { column-count: 2; column-gap: 32px; column-rule: 1px solid var(--border); }
+    @media (max-width: 760px) { .song-sheet.two-cols { column-count: 1; } }
 
     .song-section {
       display: inline-block;
@@ -495,7 +457,6 @@
       margin-bottom: 10px;
       break-inside: avoid;
     }
-
     .song-line.empty { height: 12px; }
 
     .seg {
@@ -520,18 +481,9 @@
       transition: transform 0.1s, background 0.15s;
       user-select: none;
     }
-    .chord-tag:hover {
-      background: var(--primary);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
+    .chord-tag:hover { background: var(--primary); color: #fff; transform: translateY(-1px); }
     .song-sheet.hide-chords .chord-tag { display: none; }
-
-    .lyric-text {
-      white-space: pre-wrap;
-      font-weight: 500;
-    }
+    .lyric-text { white-space: pre-wrap; font-weight: 500; }
 
     /* Library List */
     .song-grid {
@@ -553,19 +505,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .song-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .song-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
+    .song-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .song-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .song-card h3 { margin: 0; font-size: 1rem; font-weight: 700; }
     .song-card p { margin: 3px 0 0; font-size: 0.84rem; color: var(--text-muted); }
 
@@ -582,13 +523,7 @@
       margin-bottom: 12px;
     }
     .metro-bar.show { display: flex; }
-    .metro-led {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--border);
-      transition: background 0.05s;
-    }
+    .metro-led { width: 12px; height: 12px; border-radius: 50%; background: var(--border); transition: background 0.05s; }
     .metro-led.beat { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
     .metro-led.accent { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
 
@@ -605,7 +540,6 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -617,30 +551,11 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-head h3 { margin: 0; font-size: 1.1rem; }
+    .chord-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 0; }
 
-    .chord-svg-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-    }
-
-    /* Quick fix bar */
-    .fix-bar {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
+    .fix-bar { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
     .toast {
       position: fixed;
@@ -681,7 +596,7 @@
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="btnStageTheme" title="מצב במה כהה / יום בהיר">
-        <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <button class="icon-btn api-dot" id="btnSettings" title="הגדרות ומפתח AI">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -693,7 +608,7 @@
   <nav class="nav-tabs">
     <button class="tab-btn active" data-tab="ai">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-      מומחה AI
+      חיפוש חכם
     </button>
     <button class="tab-btn" data-tab="player">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -711,23 +626,23 @@
 
   <main class="container">
 
-    <!-- TAB 1: AI MUSIC EXPERT -->
+    <!-- TAB 1: VERIFIED SEARCH + AI CHORDS -->
     <section id="view-ai" class="view active">
       <div class="card">
         <div class="card-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-          מומחה מוזיקה AI — חיפוש אקורדים ומילים
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          מנוע שירים מאומת — מילים אמיתיות + אקורדים מחיפוש חי
         </div>
-        <div class="muted">בקש כל שיר בעברית או באנגלית (בקול או בכתב). המערכת בונה דף אקורדים נקי ומוכן לנגינה.</div>
+        <div class="muted">שולף קודם מילים ואמן אמיתיים ממאגר LRCLIB, ולאחר מכן מצמיד אקורדים מדויקים בעזרת Gemini 3.8 Flash וחיפוש חי בגוגל.</div>
 
         <div class="ai-search-row">
           <button class="mic-btn" id="btnMic" title="בקש שיר בקול">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
           </button>
-          <input type="text" id="aiQuery" class="input" placeholder="לדוגמה: עידן רייכל - עכשיו קרוב, או שלמה ארצי - ירח..." />
+          <input type="text" id="aiQuery" class="input" placeholder="לדוגמה: צרות טובות חנן יובל, עידן רייכל עכשיו קרוב, שלמה ארצי ירח..." />
           <button class="btn btn-primary" id="btnAiSearch">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            הפק
+            חפש
           </button>
         </div>
 
@@ -743,11 +658,17 @@
         </div>
 
         <div class="chips" id="aiSuggestions">
-          <button class="chip">עידן רייכל - עכשיו קרוב</button>
-          <button class="chip">שלמה ארצי - ירח</button>
-          <button class="chip">אריק איינשטיין - עוף גוזל</button>
-          <button class="chip">עומר אדם - שני משוגעים</button>
-          <button class="chip">Coldplay - Yellow</button>
+          <button class="chip">צרות טובות השלושרים</button>
+          <button class="chip">עידן רייכל עכשיו קרוב</button>
+          <button class="chip">שלמה ארצי ירח</button>
+          <button class="chip">אריק איינשטיין עוף גוזל</button>
+          <button class="chip">Coldplay Yellow</button>
+        </div>
+
+        <!-- LRCLIB Verified Versions Picker -->
+        <div id="matchesBox" class="matches-box">
+          <div class="muted" style="font-weight:600; margin-bottom:6px;">ביצועים אמיתיים שנמצאו במאגר (לחץ להחלפת ביצוע):</div>
+          <div class="chips" id="matchesList" style="margin-top:0;"></div>
         </div>
 
         <div id="aiStatus" class="status-box"></div>
@@ -775,9 +696,15 @@
         <div class="meta-grid" id="aiResMeta"></div>
         <div id="aiResTip" class="muted" style="background:var(--surface-2); padding:10px 12px; border-radius:10px; margin-bottom:12px; display:none;"></div>
 
+        <!-- Grounding Sources -->
+        <div id="aiSourcesWrap" style="display:none; margin-bottom:10px;">
+          <div class="muted" style="font-size:0.8rem; margin-bottom:4px;">מקורות רשת שנסרקו בזמן אמת:</div>
+          <div class="chips" id="aiSourcesList" style="margin-top:0;"></div>
+        </div>
+
         <!-- Quick AI Fix -->
         <div class="fix-bar">
-          <input type="text" id="aiFixInput" class="input" style="flex:1; min-width:200px;" placeholder="תיקון מהיר: למשל 'הפוך לפשוט יותר', 'הוסף בית שני', 'סדר אקורדים'..." />
+          <input type="text" id="aiFixInput" class="input" style="flex:1; min-width:200px;" placeholder="תיקון מהיר: למשל 'הפוך לפשוט יותר', 'דייק את הפזמון', 'הורד חצי טון'..." />
           <button class="btn" id="btnAiFix">תקן עם AI</button>
         </div>
 
@@ -820,7 +747,6 @@
 
       <!-- Sticky Stage Controls -->
       <div class="player-toolbar">
-        <!-- Transpose -->
         <div class="tool-group" title="טרנספוזיציה">
           <button class="tool-btn" id="btnTransDown">-</button>
           <span class="tool-label" id="transDisplay">0</span>
@@ -828,29 +754,23 @@
           <button class="tool-btn" id="btnFlatToggle" title="החלף דיאז/במול"># / b</button>
         </div>
 
-        <!-- Auto Scroll -->
         <div class="tool-group" title="גלילה אוטומטית (מקש רווח)">
           <button class="tool-btn" id="btnScrollToggle">גלילה</button>
           <input type="range" id="scrollSpeed" min="1" max="10" value="3" style="width:68px; accent-color:var(--primary);" />
         </div>
 
-        <!-- Font Size -->
         <div class="tool-group" title="גודל גופן">
           <button class="tool-btn" id="btnFontDown">א-</button>
           <button class="tool-btn" id="btnFontUp">א+</button>
         </div>
 
-        <!-- Layout & Display -->
         <div class="tool-group">
           <button class="tool-btn" id="btnTwoCols" title="תצוגת 2 עמודות">2 עמודות</button>
           <button class="tool-btn" id="btnHideChords" title="הסתר אקורדים">מילים בלבד</button>
         </div>
       </div>
 
-      <!-- Capo Advisor Banner -->
       <div id="capoAdvice" class="muted" style="margin-bottom:10px; font-size:0.84rem; padding:0 4px;"></div>
-
-      <!-- Rendered Song Sheet -->
       <article id="songSheet" class="song-sheet"></article>
     </section>
 
@@ -922,19 +842,19 @@
   <div class="modal-backdrop" id="modalSettings">
     <div class="modal">
       <div class="modal-head">
-        <h3>הגדרות מומחה ה-AI</h3>
+        <h3>הגדרות מפתח Gemini API</h3>
         <button class="icon-btn" onclick="closeModal('modalSettings')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <p class="muted" style="margin-top:0;">
-        כדי להפעיל את לשונית מומחה ה-AI, הדבק כאן מפתח API חינמי של Google Gemini. המפתח נשמר מקומית בדפדפן שלך בלבד.
+        המפתח משמש לחיבור ל-Gemini 3.8 Flash עם חיפוש חי בגוגל לצורך הצמדת אקורדים מדויקים למילים המאומתות. נשמר בדפדפן שלך בלבד.
       </p>
       <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:6px;">מפתח Gemini API</label>
       <input type="password" id="apiKeyInput" class="input" dir="ltr" placeholder="AIzaSy... / AQ..." />
       <div style="margin-top:8px;">
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="font-size:0.84rem; color:var(--primary); font-weight:600;">
-          לחץ כאן להפקת מפתח חינמי ב-Google AI Studio
+          לחץ כאן להפקת מפתח ב-Google AI Studio
         </a>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:18px;">
@@ -998,7 +918,7 @@ const DEFAULT_SONGS = [
     tag: 'שבת ומסורת',
     bpm: 92,
     favorite: false,
-    body: `{c: בית}\n[Am]שלום עליכם [Dm]מלאכי השרת\n[E7]מלאכי [Am]עליון\n[C]ממלך [G]מלכי המלכים\n[Dm]הקדוש [E7]ברוך [Am]הוא\n\n{c: בית ב}\n[Am]בואכם לשלום [Dm]מלאכי השלום\n[E7]מלאכי [Am]עליון\n[C]ממלך [G]מלכי המלכים\n[Dm]הקדוש [E7]ברוך [Am]הוא`
+    body: `{c: בית}\n[Am]שלום עליכם [Dm]מלאכי השרת\n[E7]מלאכי [Am]עליון\n[C]ממלך [G]מלכי המלכים\n[Dm]הקדוש [E7]ברוך [Am]הוא`
   },
   {
     id: 'seed-4',
@@ -1007,13 +927,15 @@ const DEFAULT_SONGS = [
     tag: 'קלאסיקות',
     bpm: 112,
     favorite: true,
-    body: `{c: בית}\n[Am]עוד ישבו זקנים [Dm]וזקנות\n[E7]ברחובות [Am]ירושלים\n[Am]עוד ישבו זקנים [Dm]וזקנות\n[E7]ברחובות [Am]ירושלים\n\n{c: פזמון}\n[C]ורחובות העיר [G]ימלאו\n[Dm]ילדים [E7]וילדות\n[Am]משחקים [Dm]ברחובותיה\n[E7]ברחובות [Am]ירושלים`
+    body: `{c: בית}\n[Am]עוד ישבו זקנים [Dm]וזקנות\n[E7]ברחובות [Am]ירושלים\n\n{c: פזמון}\n[C]ורחובות העיר [G]ימלאו\n[Dm]ילדים [E7]וילדות\n[Am]משחקים [Dm]ברחובותיה\n[E7]ברחובות [Am]ירושלים`
   }
 ];
 
 let songs = loadSongs();
 let currentSong = songs[0];
 let aiDraftSong = null;
+let lrclibMatches = [];
+let selectedLrclib = null;
 let transposeSteps = 0;
 let useFlats = false;
 let fontSize = 18;
@@ -1032,13 +954,8 @@ function loadSongs() {
   return [...DEFAULT_SONGS];
 }
 
-function saveSongs() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
-}
-
-function getApiKey() {
-  return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
-}
+function saveSongs() { localStorage.setItem(STORAGE_KEY, JSON.stringify(songs)); }
+function getApiKey() { return (localStorage.getItem(API_KEY_STORAGE) || '').trim(); }
 
 function updateApiIndicator() {
   const dot = document.getElementById('btnSettings');
@@ -1055,17 +972,14 @@ function toast(msg) {
 }
 
 /* =========================================================
-   CHORD ENGINE: PARSING, TRANSPOSING, CAPO ADVISOR
+   CHORD ENGINE
    ========================================================= */
 const NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const NOTES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 const OPEN_CHORDS = new Set(['C','G','D','A','E','Am','Em','Dm','C7','G7','D7','A7','E7','Am7','Em7','Dm7','Cmaj7','Gmaj7','Fmaj7','Asus2','Asus4','Dsus2','Dsus4']);
-
 const CHORD_REGEX = /^[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add)?[0-9]*(?:sus[24]|add[0-9]|maj7|dim7)?(?:\/[A-G][#b]?)?$/;
 
-function isChordToken(str) {
-  return CHORD_REGEX.test(str.trim());
-}
+function isChordToken(str) { return CHORD_REGEX.test(str.trim()); }
 
 function noteToIndex(note) {
   let idx = NOTES_SHARP.indexOf(note);
@@ -1096,18 +1010,14 @@ function extractChordsFromBody(body) {
 function computeBestCapo(body) {
   const chords = extractChordsFromBody(body);
   if (!chords.length) return '';
-  let bestCapo = 0;
-  let bestScore = -1;
+  let bestCapo = 0, bestScore = -1;
   for (let capo = 0; capo <= 7; capo++) {
     let score = 0;
     for (const c of chords) {
       const shifted = transposeChord(c, -capo, false).split('/')[0];
       if (OPEN_CHORDS.has(shifted)) score++;
     }
-    if (score > bestScore) {
-      bestScore = score;
-      bestCapo = capo;
-    }
+    if (score > bestScore) { bestScore = score; bestCapo = capo; }
   }
   const pct = Math.round((bestScore / chords.length) * 100);
   if (bestCapo === 0) return `יועץ קאפו: הסולם הנוכחי נוח לנגינה פתוחה (${pct}% אקורדים פתוחים).`;
@@ -1142,19 +1052,15 @@ function renderSongSheet(song) {
 
     const lineEl = document.createElement('div');
     lineEl.className = 'song-line';
-
     const tokens = rawLine.split(/(\[[^\]]+\])/g);
     let pendingChord = null;
 
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i];
+    for (const tok of tokens) {
       if (!tok) continue;
       if (tok.startsWith('[') && tok.endsWith(']')) {
         const inner = tok.slice(1, -1).trim();
         if (isChordToken(inner)) {
-          if (pendingChord !== null) {
-            lineEl.appendChild(createSegment(pendingChord, ' '));
-          }
+          if (pendingChord !== null) lineEl.appendChild(createSegment(pendingChord, ' '));
           pendingChord = transposeChord(inner, transposeSteps, useFlats);
           continue;
         }
@@ -1162,10 +1068,7 @@ function renderSongSheet(song) {
       lineEl.appendChild(createSegment(pendingChord, tok));
       pendingChord = null;
     }
-    if (pendingChord !== null) {
-      lineEl.appendChild(createSegment(pendingChord, ' '));
-    }
-
+    if (pendingChord !== null) lineEl.appendChild(createSegment(pendingChord, ' '));
     sheet.appendChild(lineEl);
   }
 
@@ -1190,7 +1093,7 @@ function createSegment(chord, text) {
 }
 
 /* =========================================================
-   INTERACTIVE GUITAR CHORD DIAGRAMS + WEB AUDIO PLAYBACK
+   CHORD DIAGRAMS + WEB AUDIO
    ========================================================= */
 const CHORD_SHAPES = {
   'C':  [-1,3,2,0,1,0], 'Cm': [-1,3,5,5,4,3], 'C7': [-1,3,2,3,1,0], 'Cmaj7': [-1,3,2,0,0,0],
@@ -1217,8 +1120,9 @@ function openChordModal(chordName) {
   activeModalChord = baseChord;
   document.getElementById('chordModalName').textContent = chordName;
   const shape = CHORD_SHAPES[baseChord] || CHORD_SHAPES[baseChord.replace(/7|maj7|add9|sus.*/, '')] || null;
-  const container = document.getElementById('chordSvgContainer');
-  container.innerHTML = shape ? buildChordSVG(shape) : `<div class="muted" style="padding:20px;">אין תרשים מובנה עבור ${chordName}, אך ניתן להשמיע אותו.</div>`;
+  document.getElementById('chordSvgContainer').innerHTML = shape
+    ? buildChordSVG(shape)
+    : `<div class="muted" style="padding:20px;">אין תרשים מובנה עבור ${chordName}, אך ניתן להשמיע אותו.</div>`;
   document.getElementById('modalChord').classList.add('open');
 }
 
@@ -1230,12 +1134,8 @@ function buildChordSVG(frets) {
 
   let svg = `<svg width="190" height="210" viewBox="0 0 190 210" xmlns="http://www.w3.org/2000/svg">`;
   const left = 35, top = 34, strGap = 24, fretGap = 32;
-
-  if (baseFret === 1) {
-    svg += `<rect x="${left}" y="${top - 4}" width="${strGap * 5}" height="5" fill="currentColor"/>`;
-  } else {
-    svg += `<text x="${left - 22}" y="${top + 20}" font-size="13" font-weight="700" fill="currentColor">${baseFret}fr</text>`;
-  }
+  if (baseFret === 1) svg += `<rect x="${left}" y="${top - 4}" width="${strGap * 5}" height="5" fill="currentColor"/>`;
+  else svg += `<text x="${left - 22}" y="${top + 20}" font-size="13" font-weight="700" fill="currentColor">${baseFret}fr</text>`;
 
   for (let f = 0; f <= 4; f++) {
     const y = top + f * fretGap;
@@ -1245,22 +1145,16 @@ function buildChordSVG(frets) {
     const x = left + s * strGap;
     svg += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top + fretGap * 4}" stroke="currentColor" stroke-opacity="0.45" stroke-width="${1.2 + (5 - s) * 0.15}"/>`;
   }
-
   frets.forEach((f, s) => {
     const x = left + s * strGap;
-    if (f === -1) {
-      svg += `<text x="${x}" y="${top - 12}" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">X</text>`;
-    } else if (f === 0) {
-      svg += `<circle cx="${x}" cy="${top - 16}" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/>`;
-    } else {
-      const rel = f - baseFret + 1;
-      const y = top + (rel - 0.5) * fretGap;
+    if (f === -1) svg += `<text x="${x}" y="${top - 12}" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">X</text>`;
+    else if (f === 0) svg += `<circle cx="${x}" cy="${top - 16}" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/>`;
+    else {
+      const y = top + (f - baseFret + 0.5) * fretGap;
       svg += `<circle cx="${x}" cy="${y}" r="8.5" fill="var(--primary)"/>`;
     }
   });
-
-  svg += `</svg>`;
-  return svg;
+  return svg + `</svg>`;
 }
 
 function playGuitarChord(chordName) {
@@ -1268,22 +1162,17 @@ function playGuitarChord(chordName) {
   const baseStrings = [40, 45, 50, 55, 59, 64];
   const shape = CHORD_SHAPES[chordName] || [-1, 0, 2, 2, 1, 0];
   const now = ctx.currentTime;
-
   shape.forEach((fret, idx) => {
     if (fret < 0) return;
-    const midi = baseStrings[idx] + fret;
-    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+    const freq = 440 * Math.pow(2, ((baseStrings[idx] + fret) - 69) / 12);
     const start = now + idx * 0.045;
-
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, start);
-
     gain.gain.setValueAtTime(0.0001, start);
     gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
-
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(start);
@@ -1294,15 +1183,16 @@ function playGuitarChord(chordName) {
 document.getElementById('btnPlayChordSound').addEventListener('click', () => playGuitarChord(activeModalChord));
 
 /* =========================================================
-   AI MUSIC EXPERT (GEMINI API WITH AUTO MODEL FALLBACK)
+   STAGE 1: LRCLIB REAL LYRICS SEARCH (ZERO HALLUCINATION)
+   STAGE 2: GEMINI 3.8 FLASH + GOOGLE SEARCH GROUNDING
    ========================================================= */
 let aiDifficulty = 'original';
 let voiceLang = 'he-IL';
 
 const GEMINI_MODELS = [
-  'gemini-3.5-flash-lite',
   'gemini-3.8-flash',
-  'gemini-3.1-flash-lite'
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite'
 ];
 
 document.querySelectorAll('#aiDifficulty button').forEach(btn => {
@@ -1324,7 +1214,7 @@ document.querySelectorAll('#micLang button').forEach(btn => {
 document.querySelectorAll('#aiSuggestions .chip').forEach(chip => {
   chip.addEventListener('click', () => {
     document.getElementById('aiQuery').value = chip.textContent;
-    runAiSearch();
+    runVerifiedSearch();
   });
 });
 
@@ -1335,108 +1225,236 @@ function setAiStatus(type, html) {
   box.innerHTML = html;
 }
 
+async function searchLrclib(query) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6500);
+  try {
+    const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`, {
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (!Array.isArray(data)) return [];
+    const seen = new Set();
+    return data
+      .filter(item => item && item.plainLyrics && item.plainLyrics.trim().length > 30)
+      .filter(item => {
+        const key = `${item.trackName}|${item.artistName}`.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, 6);
+  } catch (e) {
+    clearTimeout(timer);
+    return [];
+  }
+}
+
+function renderLrclibMatches(matches, activeIdx = 0) {
+  const box = document.getElementById('matchesBox');
+  const list = document.getElementById('matchesList');
+  if (!matches.length) {
+    box.classList.remove('show');
+    list.innerHTML = '';
+    return;
+  }
+  box.classList.add('show');
+  list.innerHTML = '';
+  matches.forEach((m, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (idx === activeIdx ? ' selected' : '');
+    btn.textContent = `${m.trackName} — ${m.artistName}`;
+    btn.addEventListener('click', () => {
+      selectedLrclib = m;
+      renderLrclibMatches(matches, idx);
+      attachChordsToSong(document.getElementById('aiQuery').value.trim(), m);
+    });
+    list.appendChild(btn);
+  });
+}
+
 function extractJson(text) {
   const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const candidate = fenced ? fenced[1].trim() : text.trim();
   const start = candidate.indexOf('{');
   const end = candidate.lastIndexOf('}');
-  if (start === -1 || end === -1) throw new Error('JSON not found');
+  if (start === -1 || end === -1) throw new Error('המודל לא החזיר מבנה JSON תקין');
   return JSON.parse(candidate.slice(start, end + 1));
 }
 
-async function callGemini(prompt) {
+async function callGeminiWithSearch(prompt) {
   const apiKey = getApiKey();
   if (!apiKey) {
-    setAiStatus('error', `<span>חסר מפתח API של Gemini כדי להפעיל את מומחה ה-AI.</span><button class="btn btn-sm btn-primary" onclick="openSettings()">הגדר עכשיו</button>`);
+    setAiStatus('error', `<span>חסר מפתח API של Gemini להצמדת האקורדים.</span><button class="btn btn-sm btn-primary" onclick="openSettings()">הגדר עכשיו</button>`);
     return null;
   }
 
   let lastError = '';
+
+  // Pass 1: Try models WITH live Google Search Grounding
   for (const model of GEMINI_MODELS) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const payload = {
-      contents: [{ parts: [{ text: prompt }] }]
+      contents: [{ parts: [{ text: prompt }] }],
+      tools: [{ google_search: {} }]
     };
-
     try {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-
       if (!res.ok) {
-        const errText = await res.text();
-        lastError = `שגיאת API (${res.status}): ${errText.slice(0, 120)}`;
+        lastError = `(${res.status}) ${(await res.text()).slice(0, 110)}`;
         continue;
       }
-
       const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
-      if (text) return text;
-      lastError = 'התקבלה תשובה ריקה מהמודל';
+      const cand = data?.candidates?.[0];
+      const text = cand?.content?.parts?.map(p => p.text || '').join('\n') || '';
+      const chunks = cand?.groundingMetadata?.groundingChunks || [];
+      const sources = chunks
+        .map(c => c.web)
+        .filter(w => w && w.uri)
+        .slice(0, 5);
+      if (text) return { text, model, grounded: sources.length > 0, sources };
     } catch (e) {
       lastError = e.message;
     }
   }
 
-  throw new Error(lastError || 'כל המודלים נכשלו');
+  // Pass 2: Fallback without Google Search tool (e.g. if key tier blocks grounding)
+  for (const model of GEMINI_MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        lastError = `(${res.status}) ${(await res.text()).slice(0, 110)}`;
+        continue;
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
+      if (text) return { text, model, grounded: false, sources: [] };
+    } catch (e) {
+      lastError = e.message;
+    }
+  }
+
+  throw new Error(lastError || 'כל ניסיונות החיבור ל-Gemini נכשלו');
 }
 
-async function runAiSearch(fixInstruction = '') {
+async function runVerifiedSearch() {
   const query = document.getElementById('aiQuery').value.trim();
   if (!query) { toast('הקלד או אמור שם של שיר'); return; }
 
-  setAiStatus('loading', `<div class="spinner"></div><span>מפיק אקורדים ומילים עבור "${query}"...</span>`);
+  setAiStatus('loading', `<div class="spinner"></div><span>שלב 1/2: מחפש מילים ואמן אמיתיים במאגר LRCLIB עבור "${query}"...</span>`);
 
+  lrclibMatches = await searchLrclib(query);
+  selectedLrclib = lrclibMatches.length ? lrclibMatches[0] : null;
+  renderLrclibMatches(lrclibMatches, 0);
+
+  await attachChordsToSong(query, selectedLrclib);
+}
+
+async function attachChordsToSong(query, lrcRecord, fixInstruction = '') {
   const difficultyNote = aiDifficulty === 'easy'
     ? 'התאם לגרסה קלה לגיטרה (אקורדים פתוחים פשוטים בלי בארה, עם המלצת קאפו מתאימה).'
-    : 'שמור על הסולם והאקורדים המקוריים המדויקים של השיר.';
+    : 'שמור על הסולם והאקורדים המקוריים האמיתיים של השיר כפי שהם מנוגנים בהקלטה/ב-TAB4U.';
 
-  const prompt = fixInstruction && aiDraftSong
-    ? `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית. להלן דף אקורדים קיים בפורמט JSON:\n${JSON.stringify(aiDraftSong)}\n\nבצע את התיקון הבא של המשתמש: "${fixInstruction}".\nהחזר אך ורק JSON תקין באותו מבנה בדיוק (title, artist, key, capo, bpm, strumming, tip, body בפורמט ChordPro).`
-    : `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית. כתוב את האקורדים והמילים המדויקים של השיר: "${query}".
-${difficultyNote}
+  if (fixInstruction) {
+    setAiStatus('loading', `<div class="spinner"></div><span>מבצע תיקון ממוקד עם Gemini 3.8 Flash...</span>`);
+  } else if (lrcRecord) {
+    setAiStatus('loading', `<div class="spinner"></div><span>שלב 2/2: נמצאו מילים אמיתיות ("${lrcRecord.trackName}" — ${lrcRecord.artistName}). מחפש בגוגל אקורדים מדויקים ומצמיד...</span>`);
+  } else {
+    setAiStatus('loading', `<div class="spinner"></div><span>לא נמצא ב-LRCLIB — מפעיל חיפוש חי בגוגל דרך Gemini 3.8 Flash עבור "${query}"...</span>`);
+  }
 
-כללים מחייבים:
-1. החזר אך ורק JSON תקין (ללא טקסט לפני או אחרי) במבנה הבא:
+  let prompt = '';
+  if (fixInstruction && aiDraftSong) {
+    prompt = `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית. להלן שיר קיים בפורמט JSON:
+${JSON.stringify(aiDraftSong)}
+
+בצע את התיקון שביקש המשתמש: "${fixInstruction}".
+אל תשנה מילים אמיתיות של השיר אלא אם המשתמש ביקש זאת במפורש.
+החזר אך ורק JSON תקין באותו מבנה (title, artist, key, capo, bpm, strumming, tip, body).`;
+  } else if (lrcRecord) {
+    prompt = `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית.
+יש לך כבר את השיר האמיתי והמילים המאומתות והמדויקות שלו:
+שם השיר: ${lrcRecord.trackName}
+אמן: ${lrcRecord.artistName}
+
+המילים המדויקות (חובה לשמור עליהן מילה במילה, אסור להמציא או לשנות שום מילה!):
+"""
+${lrcRecord.plainLyrics}
+"""
+
+המשימה שלך:
+1. השתמש בחיפוש גוגל (Google Search) כדי למצוא את מהלך האקורדים האמיתי של השיר "${lrcRecord.trackName}" מאת "${lrcRecord.artistName}" (מאתרים כמו Tab4U, Negina, Ultimate Guitar, Chordify).
+2. ${difficultyNote}
+3. הצמד את האקורדים האמיתיים בתוך סוגריים מרובעים [Am] בדיוק לפני ההברה הנכונה מעל המילים שקיבלת למעלה. הוסף כותרות חלקים כמו {c: בית} ו-{c: פזמון} במקומות המתאימים.
+4. החזר אך ורק JSON תקין (בלי שום טקסט לפני או אחרי) במבנה:
 {
-  "title": "שם השיר",
-  "artist": "שם האמן",
-  "key": "הסולם (למשל Am)",
-  "capo": "מספר סריג מומלץ או 0",
+  "title": "${lrcRecord.trackName}",
+  "artist": "${lrcRecord.artistName}",
+  "key": "סולם השיר",
+  "capo": "0 או מספר סריג",
   "bpm": 90,
   "strumming": "תבנית פריטה קצרה (למשל D D U U D U)",
   "tip": "טיפ נגינה קצר ומקצועי בעברית",
-  "body": "תוכן השיר המלא בפורמט ChordPro"
-}
-2. ב-body השתמש בפורמט ChordPro נקי:
-   - כותרות חלקים בפורמט {c: בית א}, {c: פזמון}, {c: גשר}.
-   - כל אקורד בתוך סוגריים מרובעים צמוד בדיוק לפני ההברה הנכונה, למשל: [Am]מילה ראשונה [G]מילה שנייה.
-   - הקפד על אקורדים אמיתיים ומדויקים לפי הביצוע המוכר של השיר.`;
+  "body": "השיר המלא בפורמט ChordPro עם המילים המדויקות שקיבלת"
+}`;
+  } else {
+    prompt = `אתה מומחה גיטרה ומוזיקה ישראלית ובינלאומית.
+חפש בגוגל (Google Search) את השיר האמיתי: "${query}".
+חשוב מאוד: אל תנחש ואל תמציא אמן או מילים! ודא דרך חיפוש גוגל מי האמן האמיתי ומהם האקורדים והמילים האמיתיים של השיר.
+${difficultyNote}
+
+החזר אך ורק JSON תקין (ללא טקסט לפני או אחרי) במבנה:
+{
+  "title": "שם השיר האמיתי",
+  "artist": "שם האמן האמיתי",
+  "key": "הסולם (למשל Am)",
+  "capo": "0 או מספר סריג",
+  "bpm": 90,
+  "strumming": "תבנית פריטה קצרה",
+  "tip": "טיפ נגינה קצר בעברית",
+  "body": "תוכן השיר בפורמט ChordPro עם {c: בית}, {c: פזמון} ואקורדים [Am] לפני ההברה הנכונה"
+}`;
+  }
 
   try {
-    const raw = await callGemini(prompt);
-    if (!raw) return;
-    const parsed = extractJson(raw);
+    const res = await callGeminiWithSearch(prompt);
+    if (!res) return;
+    const parsed = extractJson(res.text);
+
     aiDraftSong = {
       id: 'ai-' + Date.now(),
-      title: parsed.title || query,
-      artist: parsed.artist || '',
+      title: lrcRecord ? lrcRecord.trackName : (parsed.title || query),
+      artist: lrcRecord ? lrcRecord.artistName : (parsed.artist || ''),
       key: parsed.key || '',
-      capo: parsed.capo || '0',
+      capo: String(parsed.capo ?? '0'),
       bpm: Number(parsed.bpm) || 90,
       strumming: parsed.strumming || '',
       tip: parsed.tip || '',
-      tag: 'מומחה AI',
+      tag: 'מאומת',
       favorite: false,
-      body: parsed.body || ''
+      body: parsed.body || '',
+      lyricsVerified: Boolean(lrcRecord),
+      chordsGrounded: res.grounded,
+      modelUsed: res.model,
+      sources: res.sources || []
     };
 
     renderAiResult(aiDraftSong);
     setAiStatus(null);
   } catch (err) {
-    setAiStatus('error', `<span>לא הצלחתי להפיק את השיר: ${err.message}</span><button class="btn btn-sm" onclick="runAiSearch()">נסה שוב</button>`);
+    setAiStatus('error', `<span>שגיאה בהפקת האקורדים: ${err.message}</span><button class="btn btn-sm" onclick="runVerifiedSearch()">נסה שוב</button>`);
   }
 }
 
@@ -1447,7 +1465,20 @@ function renderAiResult(song) {
 
   const meta = document.getElementById('aiResMeta');
   meta.innerHTML = '';
-  if (song.key) meta.innerHTML += `<span class="badge primary">סולם: ${song.key}</span>`;
+
+  if (song.lyricsVerified) {
+    meta.innerHTML += `<span class="badge success">מילים אמיתיות (LRCLIB)</span>`;
+  } else {
+    meta.innerHTML += `<span class="badge warning">מילים מחיפוש AI (לא נמצא ב-LRCLIB)</span>`;
+  }
+
+  if (song.chordsGrounded) {
+    meta.innerHTML += `<span class="badge primary">אקורדים מחיפוש חי בגוגל</span>`;
+  } else {
+    meta.innerHTML += `<span class="badge warning">אקורדים ממודל ${song.modelUsed || 'Gemini'} (ללא חיפוש חי)</span>`;
+  }
+
+  if (song.key) meta.innerHTML += `<span class="badge">סולם: ${song.key}</span>`;
   if (song.capo && song.capo !== '0') meta.innerHTML += `<span class="badge">קאפו: סריג ${song.capo}</span>`;
   if (song.bpm) meta.innerHTML += `<span class="badge">קצב: ${song.bpm} BPM</span>`;
   if (song.strumming) meta.innerHTML += `<span class="badge" dir="ltr">פריטה: ${song.strumming}</span>`;
@@ -1460,9 +1491,20 @@ function renderAiResult(song) {
     tipEl.style.display = 'none';
   }
 
+  const srcWrap = document.getElementById('aiSourcesWrap');
+  const srcList = document.getElementById('aiSourcesList');
+  if (song.sources && song.sources.length) {
+    srcWrap.style.display = 'block';
+    srcList.innerHTML = song.sources.map(s =>
+      `<a class="chip" target="_blank" rel="noopener" href="${s.uri}">${s.title || new URL(s.uri).hostname}</a>`
+    ).join('');
+  } else {
+    srcWrap.style.display = 'none';
+  }
+
   const q = encodeURIComponent(`${song.title} ${song.artist}`.trim());
   document.getElementById('aiVerifyLinks').innerHTML = `
-    <span class="muted" style="align-self:center; font-size:0.8rem;">אימות מהיר ברשת:</span>
+    <span class="muted" style="align-self:center; font-size:0.8rem;">פתיחה ישירה לאימות:</span>
     <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+site:tab4u.com">TAB4U</a>
     <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}+site:negina.co.il">נגינה</a>
     <a class="chip" target="_blank" rel="noopener" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}">Ultimate Guitar</a>
@@ -1472,12 +1514,12 @@ function renderAiResult(song) {
   openSongInPlayer(song, false);
 }
 
-document.getElementById('btnAiSearch').addEventListener('click', () => runAiSearch());
-document.getElementById('aiQuery').addEventListener('keydown', e => { if (e.key === 'Enter') runAiSearch(); });
+document.getElementById('btnAiSearch').addEventListener('click', runVerifiedSearch);
+document.getElementById('aiQuery').addEventListener('keydown', e => { if (e.key === 'Enter') runVerifiedSearch(); });
 document.getElementById('btnAiFix').addEventListener('click', () => {
   const fix = document.getElementById('aiFixInput').value.trim();
   if (!fix) return;
-  runAiSearch(fix);
+  attachChordsToSong(document.getElementById('aiQuery').value.trim(), selectedLrclib, fix);
   document.getElementById('aiFixInput').value = '';
 });
 document.getElementById('btnOpenInPlayer').addEventListener('click', () => {
@@ -1515,7 +1557,7 @@ btnMic.addEventListener('click', () => {
   recognition.onend = () => {
     btnMic.classList.remove('listening');
     recognition = null;
-    if (document.getElementById('aiQuery').value.trim()) runAiSearch();
+    if (document.getElementById('aiQuery').value.trim()) runVerifiedSearch();
   };
   recognition.onerror = () => {
     btnMic.classList.remove('listening');
@@ -1592,9 +1634,7 @@ document.getElementById('btnHideChords').addEventListener('click', (e) => {
 });
 
 /* Smooth Auto-Scroll */
-let scrolling = false;
-let scrollRaf = null;
-let lastScrollTime = 0;
+let scrolling = false, scrollRaf = null, lastScrollTime = 0;
 
 function toggleAutoScroll() {
   scrolling = !scrolling;
@@ -1613,12 +1653,8 @@ function stepScroll(now) {
   if (!scrolling) return;
   const dt = (now - lastScrollTime) / 1000;
   lastScrollTime = now;
-  const speed = Number(document.getElementById('scrollSpeed').value) * 14;
-  window.scrollBy(0, speed * dt);
-  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 4) {
-    toggleAutoScroll();
-    return;
-  }
+  window.scrollBy(0, Number(document.getElementById('scrollSpeed').value) * 14 * dt);
+  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 4) { toggleAutoScroll(); return; }
   scrollRaf = requestAnimationFrame(stepScroll);
 }
 
@@ -1632,11 +1668,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* Metronome */
-let metroBpm = 90;
-let metroRunning = false;
-let metroTimer = null;
-let metroBeat = 0;
-let tapTimes = [];
+let metroBpm = 90, metroRunning = false, metroTimer = null, metroBeat = 0, tapTimes = [];
 
 document.getElementById('btnToggleMetro').addEventListener('click', (e) => {
   const bar = document.getElementById('metroBar');
@@ -1663,14 +1695,10 @@ function playClick(accent) {
 
 function toggleMetronome() {
   metroRunning = !metroRunning;
-  const btn = document.getElementById('btnMetroPlay');
-  btn.textContent = metroRunning ? 'עצור' : 'הפעל';
+  document.getElementById('btnMetroPlay').textContent = metroRunning ? 'עצור' : 'הפעל';
   if (metroRunning) {
     metroBeat = 0;
-    const tick = () => {
-      playClick(metroBeat % 4 === 0);
-      metroBeat++;
-    };
+    const tick = () => { playClick(metroBeat % 4 === 0); metroBeat++; };
     tick();
     metroTimer = setInterval(tick, (60 / metroBpm) * 1000);
   } else {
@@ -1681,10 +1709,7 @@ function toggleMetronome() {
 function setBpm(val) {
   metroBpm = Math.max(40, Math.min(220, Math.round(val)));
   document.getElementById('bpmDisplay').textContent = `${metroBpm} BPM`;
-  if (metroRunning) {
-    toggleMetronome();
-    toggleMetronome();
-  }
+  if (metroRunning) { toggleMetronome(); toggleMetronome(); }
 }
 
 document.getElementById('btnMetroPlay').addEventListener('click', toggleMetronome);
@@ -1740,18 +1765,15 @@ function renderLibrary() {
         <button class="btn btn-sm btn-danger btn-del">מחק</button>
       </div>
     `;
-
     card.addEventListener('click', (e) => {
       if (e.target.closest('.btn-fav') || e.target.closest('.btn-del')) return;
       openSongInPlayer(song, true);
     });
-
     card.querySelector('.btn-fav').addEventListener('click', () => {
       song.favorite = !song.favorite;
       saveSongs();
       renderLibrary();
     });
-
     card.querySelector('.btn-del').addEventListener('click', () => {
       if (!confirm(`למחוק את "${song.title}"?`)) return;
       songs = songs.filter(s => s.id !== song.id);
@@ -1759,7 +1781,6 @@ function renderLibrary() {
       renderLibrary();
       toast('השיר נמחק');
     });
-
     grid.appendChild(card);
   });
 }
@@ -1786,44 +1807,32 @@ document.getElementById('inputImportJson').addEventListener('change', (e) => {
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
-      if (Array.isArray(data)) {
-        songs = data;
-        saveSongs();
-        renderLibrary();
-        toast('הספרייה שוחזרה בהצלחה');
-      }
+      if (Array.isArray(data)) { songs = data; saveSongs(); renderLibrary(); toast('הספרייה שוחזרה בהצלחה'); }
     } catch { toast('קובץ גיבוי לא תקין'); }
   };
   reader.readAsText(file);
 });
 
-/* Smart Raw Paste -> ChordPro Converter */
 function isChordOnlyLine(line) {
   const parts = line.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return false;
-  const chordCount = parts.filter(p => isChordToken(p)).length;
-  return (chordCount / parts.length) >= 0.75;
+  return (parts.filter(p => isChordToken(p)).length / parts.length) >= 0.75;
 }
 
 document.getElementById('btnSmartConvert').addEventListener('click', () => {
   const ta = document.getElementById('impBody');
   const lines = ta.value.replace(/\r/g, '').split('\n');
   const out = [];
-
   for (let i = 0; i < lines.length; i++) {
     const cur = lines[i];
     if (isChordOnlyLine(cur) && i + 1 < lines.length && lines[i + 1].trim() && !isChordOnlyLine(lines[i + 1])) {
       const chords = cur.trim().split(/\s+/).filter(isChordToken);
       const words = lines[i + 1].trim().split(/\s+/);
       const step = Math.max(1, Math.floor(words.length / chords.length));
-      let merged = '';
-      let cIdx = 0;
+      let merged = '', cIdx = 0;
       words.forEach((w, wIdx) => {
-        if (cIdx < chords.length && (wIdx % step === 0)) {
-          merged += `[${chords[cIdx++]}]${w} `;
-        } else {
-          merged += w + ' ';
-        }
+        if (cIdx < chords.length && (wIdx % step === 0)) merged += `[${chords[cIdx++]}]${w} `;
+        else merged += w + ' ';
       });
       while (cIdx < chords.length) merged += `[${chords[cIdx++]}] `;
       out.push(merged.trim());
@@ -1834,7 +1843,6 @@ document.getElementById('btnSmartConvert').addEventListener('click', () => {
       out.push(cur);
     }
   }
-
   ta.value = out.join('\n');
   toast('הטקסט הומר לפורמט ChordPro');
 });
@@ -1888,12 +1896,8 @@ document.getElementById('btnSaveManual').addEventListener('click', () => {
   };
 
   const idx = songs.findIndex(s => s.id === songObj.id);
-  if (idx >= 0) {
-    songObj.favorite = songs[idx].favorite;
-    songs[idx] = songObj;
-  } else {
-    songs.unshift(songObj);
-  }
+  if (idx >= 0) { songObj.favorite = songs[idx].favorite; songs[idx] = songObj; }
+  else songs.unshift(songObj);
   editingId = null;
   saveSongs();
   renderLibrary();
@@ -1910,9 +1914,7 @@ function switchToTab(tabName) {
   if (scrolling && tabName !== 'player') toggleAutoScroll();
 }
 
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchToTab(btn.dataset.tab));
-});
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchToTab(btn.dataset.tab)));
 
 document.getElementById('btnStageTheme').addEventListener('click', () => {
   document.body.classList.toggle('dark-stage');
@@ -1924,14 +1926,11 @@ function openSettings() {
   document.getElementById('modalSettings').classList.add('open');
 }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
 document.getElementById('btnSettings').addEventListener('click', openSettings);
 document.getElementById('btnSaveKey').addEventListener('click', () => {
-  const val = document.getElementById('apiKeyInput').value.trim();
-  localStorage.setItem(API_KEY_STORAGE, val);
+  localStorage.setItem(API_KEY_STORAGE, document.getElementById('apiKeyInput').value.trim());
   updateApiIndicator();
   closeModal('modalSettings');
   toast('מפתח ה-API נשמר במכשיר');
@@ -1945,9 +1944,7 @@ document.getElementById('btnClearKey').addEventListener('click', () => {
 });
 
 document.querySelectorAll('.modal-backdrop').forEach(bg => {
-  bg.addEventListener('click', (e) => {
-    if (e.target === bg) bg.classList.remove('open');
-  });
+  bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
 });
 
 /* Init */
