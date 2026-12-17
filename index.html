@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="אקורד פרו" />
 <meta name="theme-color" content="#2563eb" />
-<title>אקורד פרו</title>
+<title>אקורד פרו V5</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{--bg:#f3f6fb;--s:#fff;--s2:#edf2f8;--bd:#dbe3ef;--t:#0f172a;--m:#55657d;--p:#2563eb;--ps:#e0ecff;--c:#1d4ed8;--cb:#eff6ff;--cbd:#bfdbfe;--ok:#059669;--oks:#d1fae5;--er:#dc2626;--ers:#fee2e2;--wr:#b45309;--wrs:#fef3c7;--sz:18px}
@@ -94,7 +94,7 @@ button,input,textarea{font-family:inherit;color:inherit}
 <header class="top">
   <div class="brand" id="brandHome">
     <div class="bico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-    <span>אקורד פרו</span><span class="ver">V4</span>
+    <span>אקורד פרו</span><span class="ver">V5</span>
   </div>
   <div class="acts">
     <button class="ibtn" id="btnWake" title="שמור מסך דלוק"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg></button>
@@ -113,19 +113,19 @@ button,input,textarea{font-family:inherit;color:inherit}
 <main class="wrap">
   <section id="view-ai" class="view on">
     <div class="card">
-      <div style="font-weight:700;font-size:1.02rem;margin-bottom:4px">חיפוש שיר מאומת — ישר לנגינה</div>
-      <div class="mut">שולף מילים אמיתיות מ-LRCLIB ומצמיד אקורדים דרך Gemini 4 Hydrogen + חיפוש גוגל חי (ללא JSON). נפתח ישר בנגן הבמה.</div>
+      <div style="font-weight:700;font-size:1.02rem;margin-bottom:4px">מנוע קריאת אקורדים עמוק — URL Context + LRCLIB</div>
+      <div class="mut">מאתר דפי אקורדים אמיתיים (TAB4U, נגינה, Ultimate Guitar, Chordify), קורא את התוכן המלא שלהם ומצמיד למילים המאומתות. אפשר גם להדביק ישירות קישור לדף אקורדים!</div>
       <div class="srow">
         <button class="mic" id="btnMic" title="חיפוש קולי"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
-        <input class="in" id="aiQ" placeholder="הקלד או אמור שיר ואמן (למשל: צרות טובות חנן יובל)..." />
+        <input class="in" id="aiQ" placeholder="הקלד שיר ואמן, או הדבק קישור (https://...) מדף אקורדים..." />
         <button class="btn bpri" id="btnGo">נגן</button>
       </div>
       <div class="opts">
-        <div class="seg" id="diffSeg"><button class="on" data-v="original">מקורי</button><button data-v="easy">גרסה קלה</button></div>
+        <div class="seg" id="diffSeg"><button class="on" data-v="original">אקורדים מקוריים</button><button data-v="easy">גרסה קלה</button></div>
         <div class="seg" id="langSeg"><button class="on" data-v="he-IL">קול: עברית</button><button data-v="en-US">EN</button></div>
       </div>
       <div class="chips" id="sugg">
-        <button class="chip">צרות טובות</button>
+        <button class="chip">צרות טובות השלושרים</button>
         <button class="chip">עידן רייכל עכשיו קרוב</button>
         <button class="chip">שלמה ארצי ירח</button>
         <button class="chip">אריק איינשטיין עוף גוזל</button>
@@ -145,7 +145,8 @@ button,input,textarea{font-family:inherit;color:inherit}
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
         <div><h1 id="pTitle" style="margin:0;font-size:1.28rem">בחר שיר</h1><div id="pArtist" class="mut"></div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn bsm bok" id="btnSaveCur">שמור לספרייה</button>
+          <button class="btn bsm bok" id="btnSaveCur">שמור</button>
+          <button class="btn bsm bsoft" id="btnDeepFix" title="הצלבה עמוקה מול 2+ אתרי אקורדים">דייק אקורדים</button>
           <a class="btn bsm" id="btnYt" target="_blank" rel="noopener">יוטיוב</a>
           <button class="btn bsm" id="btnMetTog">מטרונום</button>
           <button class="btn bsm" id="btnEditCur">עריכה</button>
@@ -155,10 +156,10 @@ button,input,textarea{font-family:inherit;color:inherit}
       <div class="vpanel" id="pVerBox" style="display:none">
         <div id="pVerWrap" style="display:none;margin-bottom:7px"><div class="mut" style="font-size:.78rem;font-weight:600">ביצועים שנמצאו ב-LRCLIB:</div><div class="chips" id="pVerList"></div></div>
         <div id="pTip" class="mut" style="display:none;margin-bottom:6px;font-weight:500"></div>
-        <div id="pSrcWrap" style="display:none;margin-bottom:7px"><div class="mut" style="font-size:.76rem">מקורות שנסרקו:</div><div class="chips" id="pSrcList"></div></div>
+        <div id="pSrcWrap" style="display:none;margin-bottom:7px"><div class="mut" style="font-size:.76rem">דפי אקורדים שנקראו / נסרקו:</div><div class="chips" id="pSrcList"></div></div>
         <div style="display:flex;gap:7px;margin-top:7px;flex-wrap:wrap">
-          <input class="in" id="pFixIn" style="flex:1;min-width:170px;padding:7px 10px;font-size:.85rem" placeholder="תיקון מהיר: 'פשט אקורדים', 'דייק פזמון'..." />
-          <button class="btn bsm bpri" id="btnPFix">תקן עם AI</button>
+          <input class="in" id="pFixIn" style="flex:1;min-width:170px;padding:7px 10px;font-size:.85rem" placeholder="תיקון ספציפי או הדבקת קישור לדף אקורדים נכון..." />
+          <button class="btn bsm bpri" id="btnPFix">עדכן</button>
         </div>
         <div class="chips" id="pLinks"></div>
       </div>
@@ -255,7 +256,7 @@ button,input,textarea{font-family:inherit;color:inherit}
 
 <script>
 (() => {
-  const KS='accord_pro_songs_v1', KA='accord_pro_gemini_key', KC='accord_pro_cache_v4', KF='accord_pro_firebase_url';
+  const KS='accord_pro_songs_v1', KA='accord_pro_gemini_key', KC='accord_pro_cache_v5', KF='accord_pro_firebase_url';
   const SEEDS=[
     {id:'s1',title:'הבה נגילה',artist:'עממי',tag:'קלאסיקות',key:'E',bpm:120,fav:true,body:'{c: בית}\n[E]הבה נגילה [E]הבה נגילה\n[F]הבה נגילה [E]ונשמחה\n\n{c: פזמון}\n[E]הבה נרננה [Dm]הבה נרננה\n[Dm]הבה נרננה [E]ונשמחה\n[Am]עורו עורו אחים בלב [E]שמח\n[Dm]עורו אחים [E]בלב שמח'},
     {id:'s2',title:'הנה מה טוב ומה נעים',artist:'עממי',tag:'קלאסיקות',key:'Em',bpm:105,fav:false,body:'{c: בית}\n[Em]הנה מה טוב ומה [Am]נעים\n[B7]שבת אחים גם [Em]יחד\n\n{c: פזמון}\n[Em]הנה מה טוב [G]שבת אחים גם [D]יחד\n[Am]הנה מה טוב [B7]שבת אחים גם [Em]יחד'},
@@ -275,7 +276,7 @@ button,input,textarea{font-family:inherit;color:inherit}
   const getFb=()=>(localStorage.getItem(KF)||'').trim().replace(/\/+$/,'');
   const saveSongs=(sync=true)=>{localStorage.setItem(KS,JSON.stringify(songs));if(sync&&getFb())fbPush();};
   const updDot=()=>$('btnSet').classList.toggle('ok',!!getKey());
-  const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2400);};
+  const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2500);};
 
   async function fbPush(){
     const b=getFb();if(!b)return;
@@ -291,7 +292,7 @@ button,input,textarea{font-family:inherit;color:inherit}
     }catch{if(notify)toast('שגיאה בחיבור ל-Firebase');}
   }
 
-  /* Chord & Transposition Engine */
+  /* Chord Engine */
   const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
   const OPEN=new Set(['C','G','D','A','E','Am','Em','Dm','C7','G7','D7','A7','E7','B7','Am7','Em7','Dm7','Cmaj7','Gmaj7','Fmaj7','Asus2','Asus4','Dsus2','Dsus4']);
   const CRE=/^[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add)?[0-9]*(?:(?:sus|add|maj|dim|aug|b|#)[0-9]*)*(?:\/[A-G][#b]?)?$/;
@@ -339,10 +340,10 @@ button,input,textarea{font-family:inherit;color:inherit}
     return out.join('\n');
   }
 
-  /* Guitar Voicings + SVG + Audio */
+  /* Guitar Diagrams + Audio */
   const OV={C:[-1,3,2,0,1,0],Cmaj7:[-1,3,2,0,0,0],C7:[-1,3,2,3,1,0],D:[-1,-1,0,2,3,2],Dm:[-1,-1,0,2,3,1],D7:[-1,-1,0,2,1,2],Dm7:[-1,-1,0,2,1,1],E:[0,2,2,1,0,0],Em:[0,2,2,0,0,0],E7:[0,2,0,1,0,0],Em7:[0,2,2,0,3,0],F:[1,3,3,2,1,1],Fmaj7:[-1,-1,3,2,1,0],G:[3,2,0,0,0,3],G7:[3,2,0,0,0,1],A:[-1,0,2,2,2,0],Am:[-1,0,2,2,1,0],A7:[-1,0,2,0,2,0],Am7:[-1,0,2,0,1,0],B7:[-1,2,1,2,0,2],Bm:[-1,2,4,4,3,2],Bb:[-1,1,3,3,3,1]};
   const ET={'':[0,2,2,1,0,0],m:[0,2,2,0,0,0],'7':[0,2,0,1,0,0],m7:[0,2,0,0,0,0],maj7:[0,2,1,1,0,-1]};
-  const AT={'':[-1,0,2,2,2,0],m:[-1,0,2,2,1,0],'7':[-1,0,2,0,2,0],m7:[-1,0,2,0,1,0],maj7:[-1,0,2,1,2,0],sus4:[-1,0,2,2,3,0],sus2:[-1,0,2,2,0,0]};
+  const AT={'':[-1,0,2,2,2,0],m:[-1,0,2,2,1,0],'7':[-1,0,2,0,2,0],m7:[-1,0,2,0,1,0],maj7:[-1,0,2,1,2,0],sus4:[-1,0,2,2,3,0],sus2:[-1,0,2,2,0,0],dim:[-1,0,1,2,1,-1],aug:[-1,0,3,2,2,1]};
   function voicing(name){
     const b=(name||'').split('/')[0].trim(); if(OV[b])return OV[b];
     const m=b.match(/^([A-G][#b]?)(.*)$/); if(!m)return null;
@@ -394,7 +395,7 @@ button,input,textarea{font-family:inherit;color:inherit}
     for(const raw of song.body.replace(/\r/g,'').split('\n')){
       const t=raw.trim();
       if(!t){const e=document.createElement('div');e.className='sline emp';sh.appendChild(e);continue;}
-      const sec=t.match(/^\{(?:c|comment):\s*(.+?)\}$/i)||(t.startsWith('[')&&t.endsWith(']')&&!isCh(t.slice(1,-1))?[0,t.slice(1,-1)]:null)||(/^(?:בית\s*[א-ת0-9]?|פזמון|גשר|מעבר|פתיחה|סיום|Verse\s*\d*|Chorus|Bridge|Intro)\s*:?$/i.test(t)?[0,t.replace(/:$/,'')]:null);
+      const sec=t.match(/^\{(?:c|comment):\s*(.+?)\}$/i)||(t.startsWith('[')&&t.endsWith(']')&&!isCh(t.slice(1,-1))?[0,t.slice(1,-1)]:null)||(/^(?:בית\s*[א-ת0-9]?|פזמון|גשר|מעבר|פתיחה|סיום|סולו|Verse\s*\d*|Chorus|Bridge|Intro|Outro)\s*:?$/i.test(t)?[0,t.replace(/:$/,'')]:null);
       if(sec){const d=document.createElement('div');d.className='sec';d.textContent=sec[1];sh.appendChild(d);continue;}
       const line=document.createElement('div'); line.className='sline';
       const segs=[]; let pend=null, hasL=false;
@@ -444,15 +445,14 @@ button,input,textarea{font-family:inherit;color:inherit}
     }
   }
 
-  /* Verified Zero-JSON Engine: LRCLIB + Gemini 4 Hydrogen */
-  const PLAN=[
-    {m:'gemini-4-hydrogen',s:true,th:'low',ms:24000},
-    {m:'gemini-3.5-flash-lite',s:true,th:'minimal',ms:18000},
-    {m:'gemini-3.8-flash',s:true,th:'low',ms:22000},
-    {m:'gemini-4-hydrogen',s:false,th:'low',ms:18000},
-    {m:'gemini-3.5-flash-lite',s:false,th:'minimal',ms:14000}
-  ];
+  /* =========================================================
+     V5 PRECISION CHORD ENGINE:
+     PASS 1: LRCLIB + Google Search Chord URL Discovery (Parallel)
+     PASS 2: URL Context + Google Search Deep Extraction (Medium/High)
+     ========================================================= */
+  const CHORD_DOMAINS=['tab4u.com','negina.co.il','mp3music.co.il','chords.co.il','ultimate-guitar.com','chordify.net','e-chords.com','chordie.com','guitaretab.com','shironet'];
   const stopTick=()=>{if(tickInt){clearInterval(tickInt);tickInt=null;}};
+
   function setLoad(msg){
     const bx=$('aiSt'); bx.className='stbox show load'; $('aiFb').style.display='none';
     if(!t0)t0=Date.now();
@@ -469,7 +469,7 @@ button,input,textarea{font-family:inherit;color:inherit}
     bx.className=`stbox show ${type}`; bx.innerHTML=html;
     if(fbQ){
       const q=encodeURIComponent(fbQ); fb.style.display='flex';
-      fb.innerHTML=`<span class="mut" style="align-self:center">גישה ישירה:</span><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:tab4u.com">TAB4U</a><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:negina.co.il">נגינה</a><a class="chip" target="_blank" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}">Ultimate Guitar</a>`;
+      fb.innerHTML=`<span class="mut" style="align-self:center">פתח דף אקורדים והדבק כאן קישור:</span><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:tab4u.com">TAB4U</a><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:negina.co.il">נגינה</a><a class="chip" target="_blank" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}">UG</a>`;
     }else fb.style.display='none';
   }
   async function fetchTO(url,opt,ms,psig){
@@ -492,6 +492,141 @@ button,input,textarea{font-family:inherit;color:inherit}
     const seen=new Set();
     return raw.filter(x=>x&&x.plainLyrics&&x.plainLyrics.trim().length>30).filter(x=>{const k=(x.trackName+'|'+x.artistName).toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}).slice(0,5);
   }
+
+  async function callGeminiRaw(model,prompt,tools,thinkingLevel,ms,sig){
+    const key=getKey();
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+    const pl={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.1}};
+    if(thinkingLevel)pl.generationConfig.thinkingConfig={thinkingLevel};
+    if(tools&&tools.length)pl.tools=tools;
+    let r=await fetchTO(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)},ms,sig);
+    if(r.status===400&&thinkingLevel){
+      delete pl.generationConfig.thinkingConfig;
+      r=await fetchTO(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)},ms,sig);
+    }
+    if(!r.ok)throw new Error(`${model}(${r.status})`);
+    const d=await r.json(), cd=d?.candidates?.[0];
+    const text=cd?.content?.parts?.map(p=>p.text||'').join('\n')||'';
+    const gChunks=(cd?.groundingMetadata?.groundingChunks||[]).map(c=>c.web).filter(w=>w&&w.uri);
+    const uMeta=cd?.urlContextMetadata?.urlMetadata||cd?.url_context_metadata?.url_metadata||[];
+    const readUrls=uMeta.filter(u=>(u.urlRetrievalStatus||u.url_retrieval_status||'').includes('SUCCESS')).map(u=>u.retrievedUrl||u.retrieved_url).filter(Boolean);
+    return{text,model,gChunks,readUrls};
+  }
+
+  /* PASS 1: Discover direct chord sheet URLs via Google Search */
+  async function discoverChordPages(q,sig){
+    const p=`חפש בגוגל דפי אקורדים אמיתיים לגיטרה עבור השיר: "${q}".
+חפש במיוחד באתרים: tab4u.com, negina.co.il, mp3music.co.il, chords.co.il, ultimate-guitar.com, chordify.net, e-chords.com.
+החזר רק את הכתובות המדויקות שמצאת (כתובת אחת בכל שורה שמתחילה ב-https://) ובסוף שורה אחת עם הסולם ומהלך האקורדים אם הופיעו בתקציר.`;
+    try{
+      const r=await callGeminiRaw('gemini-4-hydrogen',p,[{google_search:{}}],'low',14000,sig);
+      const found=new Set();
+      (r.text.match(/https?:\/\/[^\s"'<>)\]]+/g)||[]).forEach(u=>{
+        const clean=u.replace(/[.,;]+$/,'');
+        if(!clean.includes('vertexaisearch.cloud.google.com')&&CHORD_DOMAINS.some(d=>clean.toLowerCase().includes(d)))found.add(clean);
+      });
+      r.gChunks.forEach(w=>{
+        if(w.uri&&!w.uri.includes('vertexaisearch.cloud.google.com')&&CHORD_DOMAINS.some(d=>w.uri.toLowerCase().includes(d)))found.add(w.uri);
+      });
+      return{urls:[...found].slice(0,5),notes:r.text.slice(0,600),gChunks:r.gChunks};
+    }catch{return{urls:[],notes:'',gChunks:[]};}
+  }
+
+  /* PASS 2: Deep extraction using URL Context + Google Search */
+  async function extractAccurateChords(q,lrc,urls,discNotes,fixInstruction,deepAudit,sig){
+    const dr=diff==='easy'?'התאם לאקורדים פתוחים קלים (בלי בארה) עם ציון הקאפו המדויק לסולם המקורי.':'העתק בדיוק את הסולם והאקורדים המקוריים המדויקים כפי שהם מופיעים בדף האקורדים (כולל אקורדי באס כמו Am/G, D/F#, סיומות 7/m7/maj7/dim/sus4).';
+    const spec=`החזר אך ורק בפורמט הטקסט המדויק הזה (ללא JSON, ללא Markdown, ללא הקדמות):
+TITLE: שם השיר האמיתי
+ARTIST: שם האמן האמיתי
+KEY: הסולם המדויק (למשל F#m)
+CAPO: 0
+BPM: 90
+STRUMMING: תבנית פריטה (למשל D D U U D U)
+TIP: טיפ נגינה קצר בעברית
+---CHORDS---
+{c: פתיחה}
+[Am]  [Am/G#]  [Am/G]  [D/F#]
+
+{c: בית א}
+[Am]מילה ראשונה [E7]מילה שנייה
+---END---
+חוקי דיוק מחייבים:
+1. אסור בתכלית האיסור לנחש או להמציא מהלך אקורדים גנרי (כמו Am-G-F-E סתמי). חובה לפתוח ולקרוא את כתובות האקורדים המצורפות בעזרת כלי url_context או למצוא דף אקורדים אמיתי ב-google_search ולהעתיק ממנו את האקורדים האמיתיים!
+2. כל אקורד בתוך [סוגריים מרובעים] צמוד בדיוק לפני ההברה שבה הוא מתחלף בהקלטה המקורית.
+3. שמור על כל אקורדי הבאס והצבע (כמו Am/G, Bm7b5, E7, Cmaj7, F#m) כפי שמופיעים במקור.`;
+
+    const urlBlock=urls.length?`\nכתובות דפי אקורדים מאומתות לקריאה מיידית באמצעות url_context:\n${urls.join('\n')}\n`:'';
+    let prompt='';
+
+    if(deepAudit&&cur){
+      prompt=`אתה מעבד מוזיקלי וגיטריסט מקצועי. המשתמש דיווח שיש טעויות באקורדים הנוכחיים של השיר "${cur.title}" מאת "${cur.artist}".
+${urlBlock}
+הגרסה הנוכחית שדורשת תיקון ואימות מלא:
+---CHORDS---
+${cur.body}
+---END---
+משימה: קרא את דפי האקורדים האמיתיים בכתובות שלמעלה (ובצע חיפוש נוסף ב-TAB4U / נגינה / Ultimate Guitar / Chordify), השווה שורה-שורה ותיבה-תיבה, ותקן כל אקורד שגוי, סולם שגוי או מיקום שגוי מעל ההברה. אל תשנה את מילות השיר. ${dr}
+${spec}`;
+    }else if(fixInstruction&&cur){
+      const extraUrls=(fixInstruction.match(/https?:\/\/[^\s]+/g)||[]);
+      prompt=`אתה גיטריסט מקצועי. להלן השיר הנוכחי:
+TITLE: ${cur.title}
+ARTIST: ${cur.artist}
+---CHORDS---
+${cur.body}
+---END---
+${extraUrls.length?`קרא ישירות את דף האקורדים מהקישור הזה באמצעות url_context והעתק ממנו את האקורדים המדויקים:\n${extraUrls.join('\n')}\n`:urlBlock}
+בקשת המשתמש: "${fixInstruction}". אל תשנה מילים אמיתיות של השיר.
+${spec}`;
+    }else if(/^https?:\/\//i.test(q.trim())){
+      prompt=`קרא ישירות את דף האקורדים המלא בכתובת הזו באמצעות url_context:
+${q.trim()}
+חלץ ממנו במדויק את שם השיר, האמן, הסולם, כל המילים וכל האקורדים במיקום המדויק מעל ההברות. ${dr}
+${spec}`;
+    }else if(lrc){
+      prompt=`אתה גיטריסט ומעבד מוזיקלי מקצועי.
+יש לך את המילים המאומתות של השיר "${lrc.trackName}" מאת "${lrc.artistName}". חובה לשמור על המילים האלה מילה במילה!
+${urlBlock}
+${discNotes?`ממצאי חיפוש ראשוני:\n${discNotes}\n`:''}
+המילים המדויקות:
+"""
+${lrc.plainLyrics}
+"""
+פתח וקרא את דפי האקורדים בכתובות שלמעלה בעזרת url_context (וגם חפש ב-google_search ב-TAB4U / נגינה / Ultimate Guitar אם צריך), והעתק את האקורדים האמיתיים והמדויקים של ההקלטה מעל ההברות הנכונות. ${dr}
+${spec}`;
+    }else{
+      prompt=`אתה גיטריסט ומעבד מוזיקלי מקצועי. חפש וקרא את דף האקורדים המלא של השיר "${q}".
+${urlBlock}
+${discNotes?`ממצאי חיפוש ראשוני:\n${discNotes}\n`:''}
+פתח וקרא את דפי האקורדים בעזרת url_context ו-google_search. אל תמציא מילים או אקורדים! ${dr}
+${spec}`;
+    }
+
+    const level=deepAudit?'high':'medium';
+    const steps=[
+      {m:'gemini-4-hydrogen',tools:[{url_context:{}},{google_search:{}}],th:level,ms:deepAudit?45000:34000},
+      {m:'gemini-3.8-flash',tools:[{url_context:{}},{google_search:{}}],th:level,ms:32000},
+      {m:'gemini-4-hydrogen',tools:[{google_search:{}}],th:'medium',ms:26000},
+      {m:'gemini-3.5-flash-lite',tools:[{google_search:{}}],th:'low',ms:18000}
+    ];
+
+    const errs=[];
+    for(const st of steps){
+      if(sig.aborted)throw new Error('CANCELLED');
+      const hasUrl=st.tools.some(t=>t.url_context);
+      setLoad(deepAudit?`מבצע הצלבה וביקורת הרמונית עמוקה (${st.m})...`:`קורא דפי אקורדים ומצמיד מדויק (${st.m}${hasUrl?' · URL Context':''})...`);
+      try{
+        const res=await callGeminiRaw(st.m,prompt,st.tools,st.th,st.ms,sig);
+        if(res.text)return res;
+      }catch(e){
+        if(sig.aborted)throw new Error('CANCELLED');
+        errs.push(e.message);
+        if(e.message.includes('(401)')||e.message.includes('(403)'))break;
+      }
+    }
+    throw new Error(errs.slice(0,3).join(' | ')||'שגיאת חיבור ל-Gemini');
+  }
+
   function parseTagged(raw,fbT,fbA){
     let s=(raw||'').trim().replace(/^```[\w-]*\s*\n?/,'').replace(/\n?```\s*$/,'').trim();
     const hdr=n=>{const m=s.match(new RegExp(`^${n}\\s*:\\s*(.+)$`,'im'));return m?m[1].trim():'';};
@@ -499,7 +634,7 @@ button,input,textarea{font-family:inherit;color:inherit}
     const capo=(hdr('CAPO').match(/\d+/)||['0'])[0], bpmN=parseInt((hdr('BPM').match(/\d+/)||['90'])[0],10);
     const strumTxt=hdr('STRUMMING'), tip=hdr('TIP');
     const st=s.match(/^-{2,}\s*CHORDS\s*-{2,}\s*$/im);
-    let body=st?s.slice(st.index+st[0].length):s.replace(/^(?:TITLE|ARTIST|KEY|CAPO|BPM|STRUMMING|TIP)\s*:.*$/gim,'');
+    let body=st?s.slice(st.index+st[0].length):s.replace(/^(?:TITLE|ARTIST|KEY|CAPO|BPM|STRUMMING|TIP|SOURCE_USED)\s*:.*$/gim,'');
     const en=body.match(/^-{2,}\s*END\s*-{2,}\s*$/im);
     if(en)body=body.slice(0,en.index);
     body=body.replace(/^```[\w-]*\s*\n?/,'').replace(/\n?```\s*$/,'').trim();
@@ -507,84 +642,67 @@ button,input,textarea{font-family:inherit;color:inherit}
     if(!body||body.length<12)throw new Error('התשובה קצרה מדי — נסה שוב');
     return{title,artist,key,capo,bpm:(bpmN>=40&&bpmN<=220)?bpmN:90,strumming:strumTxt,tip,body};
   }
-  async function callGem(prompt,sig){
-    const key=getKey();
-    if(!key){setSt('err',`<span>חסר מפתח Gemini API</span><button class="btn bsm bpri" id="btnOpSet">הגדר</button>`);$('btnOpSet').onclick=openSet;return null;}
-    const errs=[];
-    for(const st of PLAN){
-      if(sig.aborted)throw new Error('CANCELLED');
-      setLoad(`מצמיד אקורדים (${st.m}${st.s?' · חיפוש חי':''})...`);
-      const url=`https://generativelanguage.googleapis.com/v1beta/models/${st.m}:generateContent?key=${encodeURIComponent(key)}`;
-      const pl={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.2,thinkingConfig:{thinkingLevel:st.th}}};
-      if(st.s)pl.tools=[{google_search:{}}];
-      try{
-        let r=await fetchTO(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pl)},st.ms,sig);
-        if(r.status===400){const p2={contents:pl.contents,generationConfig:{temperature:.2}};if(st.s)p2.tools=pl.tools;r=await fetchTO(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p2)},st.ms,sig);}
-        if(!r.ok){errs.push(`${st.m}(${r.status})`);if(r.status===401||r.status===403)break;continue;}
-        const d=await r.json(), cd=d?.candidates?.[0];
-        const tx=cd?.content?.parts?.map(p=>p.text||'').join('\n')||'';
-        const srcs=(cd?.groundingMetadata?.groundingChunks||[]).map(c=>c.web).filter(w=>w&&w.uri).slice(0,4);
-        if(tx)return{text:tx,model:st.m,grounded:srcs.length>0,sources:srcs};
-      }catch(e){if(sig.aborted)throw new Error('CANCELLED');errs.push(st.m);}
-    }
-    throw new Error(errs.slice(0,3).join(' | ')||'שגיאת חיבור ל-Gemini');
-  }
-  function buildPrompt(q,lrc,fix,ex){
-    const dr=diff==='easy'?'התאם לאקורדים פתוחים קלים בלי בארה עם קאפו מתאים.':'שמור על הסולם והאקורדים המקוריים המדויקים של השיר.';
-    const spec=`החזר אך ורק בפורמט הטקסט הזה (ללא JSON, ללא Markdown, ללא הסברים):
-TITLE: שם השיר
-ARTIST: שם האמן
-KEY: סולם
-CAPO: 0
-BPM: 90
-STRUMMING: D D U U D U
-TIP: טיפ נגינה קצר בעברית
----CHORDS---
-{c: בית א}
-[Am]מילה [G]מילה
----END---
-חוק: כל אקורד בתוך [סוגריים מרובעים] צמוד בדיוק לפני ההברה הנכונה.`;
-    if(fix&&ex)return `להלן שיר קיים:\nTITLE: ${ex.title}\nARTIST: ${ex.artist}\n---CHORDS---\n${ex.body}\n---END---\nבצע תיקון: "${fix}". אל תשנה מילים אמיתיות.\n${spec}`;
-    if(lrc)return `מומחה גיטרה. יש לך את המילים האמיתיות של "${lrc.trackName}" מאת "${lrc.artistName}". חובה לשמור על המילים מילה במילה!\n"""\n${lrc.plainLyrics}\n"""\nחפש בגוגל את האקורדים האמיתיים של השיר והצמד אותם מעל ההברות הנכונות. ${dr}\n${spec}`;
-    return `מומחה גיטרה. חפש בגוגל את השיר האמיתי "${q}". אל תמציא אמן או מילים! ${dr}\n${spec}`;
-  }
 
   async function runSearch(forceNew=false){
-    const q=$('aiQ').value.trim(); if(!q){toast('הקלד שם שיר');return;}
-    lastQ=q; const ck=(q+'|'+diff).toLowerCase();
-    if(!forceNew){
+    const q=$('aiQ').value.trim(); if(!q){toast('הקלד שם שיר או הדבק קישור');return;}
+    if(!getKey()){setSt('err',`<span>חסר מפתח Gemini API</span><button class="btn bsm bpri" id="btnOpSet">הגדר</button>`);$('btnOpSet').onclick=openSet;return;}
+    lastQ=q; const isDirectUrl=/^https?:\/\//i.test(q);
+    const ck=(q+'|'+diff).toLowerCase();
+    if(!forceNew&&!isDirectUrl){
       const hit=cache.find(c=>c.k===ck);
       if(hit){openPlayer(hit.song,true);toast('נטען מיידית מהמטמון');return;}
     }
     if(runCtrl)runCtrl.abort();
     runCtrl=new AbortController(); t0=Date.now();
-    setLoad(`מחפש מילים אמיתיות ב-LRCLIB עבור "${q}"...`);
-    lrcList=await searchLrc(q,runCtrl.signal);
-    if(runCtrl.signal.aborted)return;
-    lrcRec=lrcList[0]||null;
-    await runChords(q,lrcRec,'',runCtrl.signal);
+
+    let urls=[], notes='', gChunks=[];
+    if(isDirectUrl){
+      lrcList=[]; lrcRec=null; urls=[q];
+      setLoad('קורא ישירות את דף האקורדים מהקישור...');
+    }else{
+      setLoad(`שלב 1/2: מאתר מילים ב-LRCLIB ודפי אקורדים ב-TAB4U / נגינה / UG...`);
+      const [lrcRes,disc]=await Promise.all([searchLrc(q,runCtrl.signal),discoverChordPages(q,runCtrl.signal)]);
+      if(runCtrl.signal.aborted)return;
+      lrcList=lrcRes; lrcRec=lrcList[0]||null;
+      urls=disc.urls; notes=disc.notes; gChunks=disc.gChunks;
+    }
+    await runExtract(q,lrcRec,urls,notes,gChunks,'',false,runCtrl.signal);
   }
-  async function runChords(q,lrc,fix='',sig=null){
+
+  async function runExtract(q,lrc,urls,notes,gChunks,fix='',deep=false,sig=null){
     if(!sig){if(runCtrl)runCtrl.abort();runCtrl=new AbortController();sig=runCtrl.signal;t0=Date.now();}
     try{
-      const res=await callGem(buildPrompt(q,lrc,fix,cur),sig);
+      const res=await extractAccurateChords(q,lrc,urls,notes,fix,deep,sig);
       if(!res||sig.aborted)return;
-      const p=parseTagged(res.text,lrc?lrc.trackName:q,lrc?lrc.artistName:'');
+      const p=parseTagged(res.text,lrc?lrc.trackName:(cur?.title||q),lrc?lrc.artistName:(cur?.artist||''));
+      const allSrcs=[];
+      const seenU=new Set();
+      (res.readUrls||[]).forEach(u=>{if(!seenU.has(u)){seenU.add(u);allSrcs.push({uri:u,title:new URL(u).hostname.replace('www.',''),read:true});}});
+      [...(res.gChunks||[]),...(gChunks||[])].forEach(w=>{if(w.uri&&!seenU.has(w.uri)){seenU.add(w.uri);allSrcs.push({uri:w.uri,title:w.title||'מקור',read:false});}});
+
       const song={
-        id:'ai-'+Date.now(),title:lrc?lrc.trackName:p.title,artist:lrc?lrc.artistName:p.artist,
-        key:p.key,capo:p.capo,bpm:p.bpm,strumming:p.strumming,tip:p.tip,tag:'חיפוש AI',fav:false,
-        body:p.body,lrcOk:!!lrc,grounded:res.grounded,model:res.model,sources:res.sources,lrcAlts:lrcList
+        id:deep&&cur?cur.id:('ai-'+Date.now()),
+        title:lrc?lrc.trackName:p.title,
+        artist:lrc?lrc.artistName:p.artist,
+        key:p.key, capo:p.capo, bpm:p.bpm, strumming:p.strumming, tip:p.tip,
+        tag:deep?'אומת עמוק':'חיפוש מאומת', fav:cur?.fav||false,
+        body:p.body, lrcOk:!!lrc,
+        urlRead:(res.readUrls&&res.readUrls.length>0),
+        grounded:(res.gChunks&&res.gChunks.length>0)||urls.length>0,
+        model:res.model, sources:allSrcs.slice(0,5), lrcAlts:lrcList, discoveredUrls:urls
       };
-      const ck=(q+'|'+diff).toLowerCase();
+      const ck=((lastQ||song.title)+'|'+diff).toLowerCase();
       cache=cache.filter(c=>c.k!==ck); cache.unshift({k:ck,song}); if(cache.length>30)cache.length=30;
       try{localStorage.setItem(KC,JSON.stringify(cache));}catch{}
       renderRecent(); setSt(null); openPlayer(song,true);
+      if(deep)toast('האקורדים עברו הצלבה ודיוק עמוק');
     }catch(e){
       if(e.message==='CANCELLED')return;
       setSt('err',`<span>${esc(e.message)}</span><button class="btn bsm" id="btnRet">נסה שוב</button>`,q);
       $('btnRet').onclick=()=>runSearch(true);
     }
   }
+
   function renderRecent(){
     const c=$('recCard'), l=$('recList');
     if(!cache.length){c.style.display='none';return;}
@@ -603,32 +721,33 @@ TIP: טיפ נגינה קצר בעברית
     const q=encodeURIComponent(`${song.title} ${song.artist||''}`.trim());
     $('btnYt').href=`https://www.youtube.com/results?search_query=${q}`;
     const mt=$('pMeta'); mt.innerHTML='';
+    if(song.urlRead)mt.innerHTML+=`<span class="bdg g">נקרא ישירות מדף אקורדים</span>`;
+    else if(song.grounded)mt.innerHTML+=`<span class="bdg p">אומת מחיפוש חי</span>`;
+    else if(song.id.startsWith('ai-'))mt.innerHTML+=`<span class="bdg w">הערכת AI — לחץ "דייק אקורדים"</span>`;
     if(song.lrcOk)mt.innerHTML+=`<span class="bdg g">מילים אמיתיות (LRCLIB)</span>`;
-    if(song.grounded)mt.innerHTML+=`<span class="bdg p">אקורדים מחיפוש חי</span>`;
     if(song.key)mt.innerHTML+=`<span class="bdg">סולם: ${esc(song.key)}</span>`;
     if(song.strumming)mt.innerHTML+=`<span class="bdg" dir="ltr">${esc(song.strumming)}</span>`;
     bpm=Number(song.bpm)||90; $('bpmVal').textContent=`${bpm} BPM`;
 
     const vb=$('pVerBox');
-    const showV=song.lrcOk||song.tip||(song.sources&&song.sources.length)||(song.lrcAlts&&song.lrcAlts.length>1)||song.id.startsWith('ai-');
-    vb.style.display=showV?'block':'none';
-    if(showV){
-      const vw=$('pVerWrap'), vl=$('pVerList');
-      if(song.lrcAlts&&song.lrcAlts.length>1){
-        vw.style.display='block'; vl.innerHTML='';
-        song.lrcAlts.forEach(a=>{
-          const b=document.createElement('button'); b.className='chip'+(a.trackName===song.title&&a.artistName===song.artist?' on':'');
-          b.textContent=`${a.trackName} — ${a.artistName}`;
-          b.onclick=()=>{lrcRec=a;switchTab('ai');runChords(lastQ||song.title,a);};
-          vl.appendChild(b);
-        });
-      }else vw.style.display='none';
-      const tp=$('pTip'); tp.style.display=song.tip?'block':'none'; tp.textContent=song.tip?'טיפ לנגינה: '+song.tip:'';
-      const sw=$('pSrcWrap'), sl=$('pSrcList');
-      if(song.sources&&song.sources.length){sw.style.display='block';sl.innerHTML=song.sources.map(x=>`<a class="chip" target="_blank" href="${esc(x.uri)}">${esc(x.title||'מקור')}</a>`).join('');}
-      else sw.style.display='none';
-      $('pLinks').innerHTML=`<span class="mut" style="align-self:center;font-size:.77rem">אימות:</span><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:tab4u.com">TAB4U</a><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:negina.co.il">נגינה</a><a class="chip" target="_blank" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}">UG</a>`;
-    }
+    vb.style.display='block';
+    const vw=$('pVerWrap'), vl=$('pVerList');
+    if(song.lrcAlts&&song.lrcAlts.length>1){
+      vw.style.display='block'; vl.innerHTML='';
+      song.lrcAlts.forEach(a=>{
+        const b=document.createElement('button'); b.className='chip'+(a.trackName===song.title&&a.artistName===song.artist?' on':'');
+        b.textContent=`${a.trackName} — ${a.artistName}`;
+        b.onclick=()=>{lrcRec=a;switchTab('ai');runExtract(`${a.trackName} ${a.artistName}`,a,song.discoveredUrls||[],'',[],'',false);};
+        vl.appendChild(b);
+      });
+    }else vw.style.display='none';
+    const tp=$('pTip'); tp.style.display=song.tip?'block':'none'; tp.textContent=song.tip?'טיפ לנגינה: '+song.tip:'';
+    const sw=$('pSrcWrap'), sl=$('pSrcList');
+    if(song.sources&&song.sources.length){
+      sw.style.display='block';
+      sl.innerHTML=song.sources.map(x=>`<a class="chip ${x.read?'on':''}" target="_blank" href="${esc(x.uri)}">${esc(x.title)}</a>`).join('');
+    }else sw.style.display='none';
+    $('pLinks').innerHTML=`<span class="mut" style="align-self:center;font-size:.77rem">אימות מהיר:</span><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:tab4u.com">TAB4U</a><a class="chip" target="_blank" href="https://www.google.com/search?q=${q}+site:negina.co.il">נגינה</a><a class="chip" target="_blank" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}">Ultimate Guitar</a><a class="chip" target="_blank" href="https://chordify.net/search/${q}">Chordify</a>`;
     renderSheet(song);
     if(goTab)switchTab('player');
   }
@@ -678,7 +797,7 @@ TIP: טיפ נגינה קצר בעברית
     });
   }
 
-  /* Navigation & Events */
+  /* Navigation & Bindings */
   function switchTab(name){
     document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));
@@ -717,7 +836,6 @@ TIP: טיפ נגינה קצר בעברית
   $('btnGo').onclick=()=>runSearch();
   $('aiQ').onkeydown=e=>{if(e.key==='Enter')runSearch();};
 
-  /* Voice */
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null;
   $('btnMic').onclick=()=>{
     if(!SR){toast('אין תמיכה בזיהוי קולי');return;}
@@ -729,8 +847,23 @@ TIP: טיפ נגינה קצר בעברית
     rec.start();
   };
 
-  /* Player Actions */
-  $('btnSaveCur').onclick=()=>{if(!songs.some(s=>s.id===cur.id)){songs.unshift({...cur});saveSongs();renderLib();}toast('השיר נשמר בספרייה');};
+  $('btnSaveCur').onclick=()=>{
+    const idx=songs.findIndex(s=>s.id===cur.id);
+    if(idx>=0)songs[idx]={...cur}; else songs.unshift({...cur});
+    saveSongs(); renderLib(); toast('השיר נשמר בספרייה');
+  };
+  $('btnDeepFix').onclick=async()=>{
+    if(!cur)return;
+    if(!getKey()){openSet();return;}
+    switchTab('ai');
+    if(runCtrl)runCtrl.abort(); runCtrl=new AbortController(); t0=Date.now();
+    setLoad(`מאתר דפי אקורדים להצלבה עמוקה של "${cur.title}"...`);
+    const q=`${cur.title} ${cur.artist||''}`.trim();
+    const disc=await discoverChordPages(q,runCtrl.signal);
+    if(runCtrl.signal.aborted)return;
+    const urls=[...new Set([...(cur.discoveredUrls||[]),...disc.urls])].slice(0,5);
+    await runExtract(q,lrcRec,urls,disc.notes,disc.gChunks,'',true,runCtrl.signal);
+  };
   $('btnMetTog').onclick=e=>{$('mBar').classList.toggle('show');e.currentTarget.classList.toggle('bpri',$('mBar').classList.contains('show'));};
   $('btnMPlay').onclick=togMet;
   $('btnBpmUp').onclick=()=>setBpm(bpm+4);
@@ -746,9 +879,12 @@ TIP: טיפ נגינה קצר בעברית
   $('btnDiag').onclick=e=>{$('chGrid').classList.toggle('show');e.currentTarget.classList.toggle('on',$('chGrid').classList.contains('show'));};
   $('btn2Col').onclick=e=>{$('sheet').classList.toggle('c2');e.currentTarget.classList.toggle('on',$('sheet').classList.contains('c2'));};
   $('btnHide').onclick=e=>{$('sheet').classList.toggle('noch');e.currentTarget.classList.toggle('on',$('sheet').classList.contains('noch'));};
-  $('btnPFix').onclick=()=>{const f=$('pFixIn').value.trim();if(!f)return;$('pFixIn').value='';switchTab('ai');runChords(cur.title,lrcRec,f);};
+  $('btnPFix').onclick=()=>{
+    const f=$('pFixIn').value.trim(); if(!f)return;
+    $('pFixIn').value=''; switchTab('ai');
+    runExtract(`${cur.title} ${cur.artist||''}`.trim(),lrcRec,cur.discoveredUrls||[],'',[],f,false);
+  };
 
-  /* Library & Import Actions */
   $('libQ').oninput=renderLib;
   $('libFav').onclick=e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('bpri',favOnly);renderLib();};
   $('btnExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(songs,null,2)],{type:'application/json'}));a.download='accord-pro-backup.json';a.click();};
@@ -766,7 +902,6 @@ TIP: טיפ נגינה קצר בעברית
     editId=null; saveSongs(); renderLib(); openPlayer(obj,true); toast('נשמר בהצלחה');
   };
 
-  /* Init */
   if(localStorage.getItem('accord_pro_dark')==='1')document.body.classList.add('dark');
   updDot(); renderLib(); renderRecent(); openPlayer(cur,false);
   if(getFb())fbPull(false);
